@@ -2,10 +2,15 @@ import React from "react";
 
 import { Link } from "~/client/components/ui/Link/Link";
 
-const situations = [
-	"Je suis accompagné(e) par France Travail",
-	"Je suis accompagné(e) par une Mission Locale",
-	"Je ne bénéficie d’aucun accompagnement",
+interface Situation {
+	href: string;
+	title: string;
+}
+
+const situations: Situation[] = [
+	{ href: "/contrat-engagement-jeune/je-suis-accompagne-e-par-france-travail", title: "Je suis accompagné(e) par France Travail" },
+	{ href: "#", title: "Je suis accompagné(e) par une Mission Locale" },
+	{ href: "#", title: "Je ne bénéficie d’aucun accompagnement" },
 ];
 
 export default function Accompagnement() {
@@ -28,9 +33,9 @@ export default function Accompagnement() {
 						</p>
 						<p className="fr-text--lg fr-mb-2w">Quelle est ma situation ?</p>
 						<ul className="fr-raw-list">
-							{situations.map((situation) => (
-								<li key={situation} className="fr-mb-2w">
-									<Link className="fr-link fr-link--lg" href="#">{situation}</Link>
+							{situations.map(({ href, title}) => (
+								<li key={title} className="fr-mb-2w">
+									<Link className="fr-link fr-link--lg" href={href}>{title}</Link>
 								</li>
 							))}
 						</ul>

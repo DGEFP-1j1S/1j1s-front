@@ -19,7 +19,7 @@ export default function PageContratEngagementJeune() {
 		<>
 			<Head
 				title="Contrat d’engagement jeune | 1jeune1solution"
-				description="Plus de 400 000 offres d‘emplois et d‘alternances sélectionnées pour vous"
+				description="Découvrez le CEJ, un parcours personnalisé pour vous aider à définir votre projet professionnel et trouver un emploi."
 				robots="index,follow"
 			/>
 			<main id="contenu">
