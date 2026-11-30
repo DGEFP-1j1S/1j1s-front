@@ -23,7 +23,7 @@ const temoignages = [
 		nom: "Latifa, 22 ans",
 		programme: [
 			"Un parcours de 9 mois construit avec son conseiller France Travail, dont 6 mois d’accompagnement intensif avec des séances individuelles, des ateliers collectifs et des immersions en entreprise pour découvrir des métiers.",
-			"Elle bénéficiera d’une allocation de 561,68 euros par mois, car elle n’a pas de ressources financières.",
+			"Elle bénéficiera d’une allocation de 566,17 euros par mois, car elle n’a pas de ressources financières.",
 			"Après cette période et la découverte d’un métier qui l’intéresse, elle pourra se former encore pendant 3 mois en prépa apprentissage.",
 			"Objectif : elle pourra candidater à un contrat en apprentissage dans une entreprise.",
 		],
