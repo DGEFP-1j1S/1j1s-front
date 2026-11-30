@@ -1,24 +1,6 @@
-import React, { Dispatch, SetStateAction } from "react";
+import React from "react";
 
 import { Link } from "~/client/components/ui/Link/Link";
-
-export type Formulaires =
-	'Démarrage'
-	| 'PasDAccompagnement'
-	| 'BesoinAide'
-	| 'BesoinAide26ans'
-	| 'AutresBesoins'
-	| 'Handicap'
-	| 'AutresBesoins26ans';
-
-export interface FormulairesProps {
-	setTypeFormulaireAffiché: Dispatch<SetStateAction<Formulaires>>;
-	setIsFranceTravailModalOpen: Dispatch<SetStateAction<boolean>>;
-	setIsInscriptionFranceTravailModalOpen: Dispatch<SetStateAction<boolean>>;
-	setIsMissionLocaleModalOpen: Dispatch<SetStateAction<boolean>>;
-	setIsDispositifsReferencesModalOpen: Dispatch<SetStateAction<boolean>>;
-	onBackButton: () => void
-}
 
 const situations = [
 	"Je suis accompagné(e) par France Travail",
