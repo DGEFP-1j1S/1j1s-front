@@ -47,7 +47,7 @@ export default function FaqPage({ listeDeQuestionRéponse }: FaqPageProps) {
 									<p className="fr-text--bold fr-mb-0">Notre équipe est à votre disposition pour vous aider</p>
 								</div>
 								<div className="fr-col-auto">
-									<Link className="fr-btn" href={`mailto:${MAIL_TO}`}>
+									<Link className="fr-btn fr-btn--lg" href={`mailto:${MAIL_TO}`}>
 										Nous contacter
 									</Link>
 								</div>
