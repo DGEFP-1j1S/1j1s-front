@@ -27,7 +27,7 @@ const offresNav = (): NavigationItemWithChildren => ({
 		}] : []),
 		{ label: 'Stages d’études', link: '/stages' },
 		...(process.env.NEXT_PUBLIC_STAGES_3EME_FEATURE === '1' ? [{
-			label: 'Stages de 3e et 2de',
+			label: <>Stages de 3<sup>e</sup> et 2<sup>de</sup></>,
 			link: '/stages-3e-et-2de',
 		}] : []),
 		{ label: 'Contrats d’alternance', link: LBA_CANDIDAT_URL },

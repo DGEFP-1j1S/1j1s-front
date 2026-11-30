@@ -43,7 +43,7 @@ describe('Page stages de 3e et 2de', () => {
 					<Stages3eEt2dePage />
 				</DependenciesProvider>);
 
-			await screen.findByRole('heading', { name: 'Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de' });
+			await screen.findByRole('heading', { level: 1, name: "Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3 e et 2 de" });
 			expect(container.outerHTML).toHTMLValidate();
 		});
 		it('n‘a pas de défaut d‘accessibilité', async () => {
@@ -55,7 +55,7 @@ describe('Page stages de 3e et 2de', () => {
 					localisationService={aLocalisationService()}>
 					<Stages3eEt2dePage />
 				</DependenciesProvider>);
-			await screen.findByRole('heading', { name: 'Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de' });
+			await screen.findByRole('heading', { level: 1, name: "Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3 e et 2 de" });
 			await expect(container).toBeAccessible();
 		});
 
@@ -69,13 +69,8 @@ describe('Page stages de 3e et 2de', () => {
 					<Stages3eEt2dePage />
 				</DependenciesProvider>);
 
-			await screen.findByRole('heading', { name: 'Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de' });
-
-			const pageHeading = screen.getByRole('heading', {
-				level: 1,
-				name: 'Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de',
-			});
-			expect(pageHeading).toBeVisible();
+			const titre = await screen.findByRole('heading', { level: 1, name: "Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3 e et 2 de" });
+			expect(titre).toBeVisible()
 		});
 
 		it('envoie les analytics', async () => {
@@ -90,7 +85,7 @@ describe('Page stages de 3e et 2de', () => {
 				</DependenciesProvider>,
 			);
 
-			await screen.findByRole('heading', { name: 'Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de' });
+			await screen.findByRole('heading', { level: 1, name: "Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3 e et 2 de" });
 
 			expect(analyticsService.envoyerAnalyticsPageVue).toHaveBeenCalledWith({
 				page_template: 'contenu_liste_niv_1',

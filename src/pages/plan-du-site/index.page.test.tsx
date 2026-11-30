@@ -46,7 +46,7 @@ describe('Plan du site', () => {
 		
 		${'Emplois'}                                              | ${'/emplois'}
 		${'Stages d’études'}                                      | ${'/stages'}
-		${'Stages de 3e et 2de'}                                	| ${'/stages-3e-et-2de'}
+		${'Stages de 3 e et 2 de'}                                	| ${'/stages-3e-et-2de'}
 		${'Contrats d’alternance'}                                | ${'https://labonnealternance.apprentissage.beta.gouv.fr/1jeune1solution?utm_source=1j1s&utm_medium=website&utm_campaign=landinglba1j1s'}
 		${'Jobs d‘été'}                                           | ${'/jobs-ete'}
 		${'Jobs étudiants'}                                       | ${'/jobs-etudiants'}
@@ -127,7 +127,7 @@ describe('Plan du site', () => {
 
 		it.each`
 		nom                                                       | path
-		${'Stages de 3e et 2de'}                                	| ${'/stages-3e-et-2de'}
+		${'Stages de 3 e et 2 de'}                                	| ${'/stages-3e-et-2de'}
 		${'Emplois en Europe'}                                    | ${'/emplois-europe'}
 		${'Formations initiales'}                                 | ${'/formations-initiales'}
 		${'Aides au permis de conduire'}	           	            | ${'/1jeune1permis'}

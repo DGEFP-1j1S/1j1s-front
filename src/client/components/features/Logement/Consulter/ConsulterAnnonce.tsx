@@ -16,8 +16,8 @@ interface ConsulterAnnonceDeLogementProps {
 
 function formatterEtage(etage: number) {
 	if (etage === 0) return "Rez-de-chaussée";
-	if (etage === 1) return "1er";
-	return `${etage}ème`;
+	if (etage === 1) return <>1<sup>er</sup></>;
+	return <>{etage}<sup>e</sup></>;
 }
 
 function formatterNombreDePieces(nombreDePieces: number) {

@@ -54,8 +54,7 @@ function getFooterNavigationCategories() {
 		label: category.label,
 		children: category.children
 			.filter((child): child is NavigationItem => "link" in child)
-			.filter((child) => typeof child.label === "string")
-			.map((child) => ({ label: child.label as string, link: child.link })),
+			.map((child) => ({ label: child.label, link: child.link })),
 	}));
 }
 
