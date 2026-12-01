@@ -65,14 +65,14 @@ export default function JeRecrutePage() {
 
 				<section className="fr-container fr-py-5w">
 					<h2>Découvrez et engagez-vous</h2>
-					<ul className="fr-grid-row fr-grid-row--gutters">
+					<ul className="fr-grid-row fr-grid-row--gutters fr-btns-group--equisized">
 						<li className="fr-col-12 fr-col-md-4">
 							<Carte
 								className="height--full"
 								titre="Découvrez les mesures du plan 1jeune1solution pour vous aider à recruter plus facilement"
 								footer={
 									<div className="flex justify--center">
-										<Link href="/mesures-employeurs" className="fr-btn">
+										<Link href="/mesures-employeurs" className="fr-btn fr-btn--lg">
 											Découvrir les mesures employeurs
 										</Link>
 									</div>
@@ -86,7 +86,7 @@ export default function JeRecrutePage() {
 								titre="Les entreprises s’engagent, une mobilisation des entreprises pour l’emploi des jeunes"
 								footer={
 									<div className="flex justify--center">
-										<Link href="/les-entreprises-s-engagent" className="fr-btn">
+										<Link href="/les-entreprises-s-engagent" className="fr-btn fr-btn--lg">
 											Rejoindre la mobilisation
 										</Link>
 									</div>

@@ -16,7 +16,7 @@ export function MonEspaceEntreprise() {
 					Rejoignez une communauté d’entreprises mobilisées pour favoriser l’insertion des jeunes.
 				</p>
 
-				<ul className="fr-grid-row fr-grid-row--gutters">
+				<ul className="fr-grid-row fr-grid-row--gutters fr-btns-group--equisized">
 					<li className="fr-col-12 fr-col-lg-6">
 						<Carte
 							titre="Vous êtes déjà membre de la “Communauté les entreprises s’engagent” ?"
@@ -56,7 +56,7 @@ export function MonEspaceEntreprise() {
 					Accédez aux services pour publier vos offres, recrutez des alternants et contribuer à l’insertion des jeunes
 				</p>
 
-				<ul className="fr-grid-row fr-grid-row--gutters">
+				<ul className="fr-grid-row fr-grid-row--gutters fr-btns-group--equisized">
 					<li className="fr-col-12 fr-col-lg-4">
 						<Carte
 							titre="Vous avez déjà publié une offre en alternance pour les jeunes ?"
