@@ -250,7 +250,8 @@ describe('Page d’accueil', () => {
 						);
 
 						// THEN
-						const redirectionVersStages3eEt2de = screen.getByRole('link', { name: 'Stages de 3e et 2de' });
+						const redirectionVersStages3eEt2de = screen.getByRole('link', { name: /^Stages de 3/ });
+						expect(redirectionVersStages3eEt2de).toHaveTextContent('Stages de 3e et 2de');
 						expect(redirectionVersStages3eEt2de).toBeVisible();
 						expect(redirectionVersStages3eEt2de).toHaveAttribute('href', '/stages-3e-et-2de');
 					});
@@ -269,7 +270,7 @@ describe('Page d’accueil', () => {
 						);
 
 						// THEN
-						const redirectionStage3eEt2de = screen.queryByRole('link', { name: 'Stages de 3e et 2de Voir les offres Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de' });
+						const redirectionStage3eEt2de = screen.queryByRole('link', { name: /^Stages de 3e et 2de/ });
 						expect(redirectionStage3eEt2de).not.toBeInTheDocument();
 					});
 				});
