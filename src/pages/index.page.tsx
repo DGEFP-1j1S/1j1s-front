@@ -33,7 +33,7 @@ interface CardContent {
 	children: React.JSX.Element
 	imageUrl: string
 	link: string
-	title: string
+	title: React.ReactNode
 }
 
 interface AccueilPageProps {
@@ -77,10 +77,10 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			title: 'Stages d’études',
 		},
 		isStages3eEt2deVisible ? {
-			children: <>Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de</>,
+			children: <>Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3<sup>e</sup> et 2<sup>de</sup></>,
 			imageUrl: "/images/stages-3eme/stages-3eme.webp",
 			link: "/stages-3e-et-2de",
-			title: "Stages de 3e et 2de",
+			title: <>Stages de 3<sup>e</sup> et 2<sup>de</sup></>,
 		} : undefined,
 		{
 			children: <>Trouvez votre entreprise pour concrétiser vos projets d’alternance</>,
@@ -107,7 +107,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			link: "/europe",
 			title: "Expérience en Europe",
 		},
-	].filter<CardContent>((cardContent?: CardContent): cardContent is CardContent => cardContent !== undefined);
+	].filter((cardContent) => cardContent !== undefined);
 
 	const formationEtOrientationCardListContent: CardContent[] = [
 		isFormationsInitalesVisible ? {
@@ -134,7 +134,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			link: "/evenements",
 			title: "Participer à des évènements",
 		},
-	].filter<CardContent>((cardContent?: CardContent): cardContent is CardContent => cardContent !== undefined);
+	].filter((cardContent) => cardContent !== undefined);
 
 	const engagementEtBenevolatCardListContent: CardContent[] = [
 		{
@@ -203,7 +203,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			link: "/entreprendre",
 			title: "Entreprendre : financements, aides et accompagnement",
 		},
-	].filter<CardContent>((cardContent?: CardContent): cardContent is CardContent => cardContent !== undefined);
+	].filter((cardContent) => cardContent !== undefined);
 
 	const aideEtOutilCardListContent: CardContent[] = [
 		{
@@ -224,7 +224,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			link: "/creer-mon-cv",
 			title: "Je crée mon CV personnalisé",
 		},
-	].filter<CardContent>((cardContent?: CardContent): cardContent is CardContent => cardContent !== undefined);
+	].filter((cardContent) => cardContent !== undefined);
 
 
 	const getCardList = (cardListContent: CardContent[]) => {

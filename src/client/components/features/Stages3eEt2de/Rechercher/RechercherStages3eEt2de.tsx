@@ -106,7 +106,7 @@ export default function RechercherStages3eEt2de() {
 				robots="index,follow" />
 			<main id="contenu">
 				<RechercherSolutionLayout
-					banniere={<BaniereStages3eEt2de />}
+					banniere={<BanniereStages3eEt2de />}
 					erreurRecherche={erreurRecherche}
 					etiquettesRecherche={etiquettesRecherche}
 					formulaireRecherche={<FormulaireRechercheStages3eEt2de />}
@@ -120,11 +120,11 @@ export default function RechercherStages3eEt2de() {
 	);
 }
 
-function BaniereStages3eEt2de() {
+function BanniereStages3eEt2de() {
 	return (
 		<Banner>
 			<h1 className="fr-h1 fr-mb-0">
-				Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de
+				Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3<sup>e</sup> et 2<sup>de</sup>
 			</h1>
 		</Banner>
 	);

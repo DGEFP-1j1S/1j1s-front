@@ -17,7 +17,7 @@ const actions = [
 	},
 	{
 		icone: "fr-icon-list-unordered",
-		texte: "Toutes les solutions du plan 1 jeune, 1 solution : formations qualifiantes, service civique, prépa apprentissage, école de la 2ème chance (E2C), Epide, etc.",
+		texte: <>Toutes les solutions du plan 1 jeune, 1 solution : formations qualifiantes, service civique, prépa apprentissage, école de la 2<sup>e</sup> chance (E2C), Epide, etc.</>,
 	},
 	{
 		icone: "fr-icon-smartphone-line",

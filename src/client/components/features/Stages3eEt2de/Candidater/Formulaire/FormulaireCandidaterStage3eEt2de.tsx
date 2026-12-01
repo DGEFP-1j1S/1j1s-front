@@ -131,7 +131,7 @@ export function FormulaireCandidaterStage3eEt2de(props: {
 		<>
 			<div className={styles.header}>
 				<div className={styles.headerTextContainer}>
-					<h1 className={styles.titre}>Je candidate à l’offre de stage de 3e ou de 2de de
+					<h1 className={styles.titre}>Je candidate à l’offre de stage de 3<sup>e</sup> ou de 2<sup>de</sup> de
 					l’entreprise <em>{nomEntreprise}</em></h1>
 					{modeDeContact === ModeDeContact.PHONE && INSTRUCTION_CANDIDATURE_TELEPHONE}
 					{modeDeContact === ModeDeContact.IN_PERSON && INSTRUCTION_CANDIDATURE_EN_PERSONNE}

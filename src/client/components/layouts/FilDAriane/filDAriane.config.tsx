@@ -1,8 +1,10 @@
+import { type ReactNode } from "react";
+
 import { type BreadcrumbItem } from "~/client/dsfr";
 
 export type FilDArianePageProps = Record<string, unknown>;
 
-type LabelResolver = string | ((pageProps: FilDArianePageProps) => string | undefined);
+type LabelResolver = ReactNode | ((pageProps: FilDArianePageProps) => ReactNode);
 
 export interface FilDArianeEntry {
 	parents: BreadcrumbItem[];
@@ -27,7 +29,7 @@ const stages: BreadcrumbItem = { href: "/stages", label: "Stages d'études" };
 const jeRecrute: BreadcrumbItem = { href: "/je-recrute", label: "Je recrute" };
 const etape1DeposerOffreStage: BreadcrumbItem = { href: "/stages/deposer-offre", label: "Votre entreprise" };
 const etape2DeposerOffreStage: BreadcrumbItem = { href: "/stages/deposer-offre/votre-offre-de-stage", label: "Votre offre de stage" };
-const stages3eEt2de: BreadcrumbItem = { href: "/stages-3e-et-2de", label: "Stages de 3e et 2de" };
+const stages3eEt2de: BreadcrumbItem = { href: "/stages-3e-et-2de", label: <>Stages de 3<sup>e</sup> et 2<sup>de</sup></> };
 const alternance: BreadcrumbItem = { href: "/apprentissage", label: "Contrats d'alternance" };
 const jobsEte: BreadcrumbItem = { href: "/jobs-ete", label: "Jobs d'été" };
 const jobsEtudiants: BreadcrumbItem = { href: "/jobs-etudiants", label: "Jobs étudiants" };
@@ -104,7 +106,7 @@ export const filDArianeConfig: Record<string, FilDArianeEntry> = {
 	"/service-civique/[id]": { label: fromProp("missionEngagement", "titre"), parents: [serviceCivique] },
 	"/services-jeunes": { label: "Services jeunes", parents: [] },
 	"/stages": { label: "Stages d'études", parents: [] },
-	"/stages-3e-et-2de": { label: "Stages de 3e et 2de", parents: [] },
+	"/stages-3e-et-2de": { label: <>Stages de 3<sup>e</sup> et 2<sup>de</sup></>, parents: [] },
 	"/stages-3e-et-2de/candidater": { label: "Candidater", parents: [stages3eEt2de] },
 	"/stages/[id]": { label: fromProp("offreDeStage", "titre"), parents: [stages] },
 	"/stages/deposer-offre": { label: "Votre entreprise", parents: [jeRecrute] },

@@ -34,10 +34,8 @@ describe('La recherche des stages de 3e et 2de', () => {
 			const formulaireRecherche = await screen.findByRole('search', { name: 'Rechercher un stage de 3e et 2de' });
 			expect(formulaireRecherche).toBeVisible();
 			expect(stage3eEt2deServiceMock.rechercherStage3eEt2de).not.toHaveBeenCalled();
-			const titre = await screen.findByRole('heading', {
-				level: 1,
-				name: 'Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de',
-			});
+			const titre = await screen.findByRole('heading', { level: 1 });
+			expect(titre).toHaveTextContent('Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3e et 2de');
 			expect(titre).toBeVisible();
 		});
 	});
