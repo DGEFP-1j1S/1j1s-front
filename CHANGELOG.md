@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.369.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.368.0...v3.369.0) (2026-12-01)
+
+
+### Features
+
+* CEJ - déjà accompagné par France Travail ([#3829](https://github.com/DGEFP-1j1S/1j1s-front/issues/3829)) ([2aa0b5e](https://github.com/DGEFP-1j1S/1j1s-front/commit/2aa0b5e678bb0e751ff0849fa6a4cca5cfbe5177))
+* **dsfr:** page details formation alternance ([#3827](https://github.com/DGEFP-1j1S/1j1s-front/issues/3827)) ([08d66c3](https://github.com/DGEFP-1j1S/1j1s-front/commit/08d66c3315a1f91af0aac843d48c33316d5c3c24))
+* immersion pro ([#3822](https://github.com/DGEFP-1j1S/1j1s-front/issues/3822)) ([422fe70](https://github.com/DGEFP-1j1S/1j1s-front/commit/422fe708fcd4923f8a715dd85ba273bfa90e011c))
+* migration dsfr cej ([#3814](https://github.com/DGEFP-1j1S/1j1s-front/issues/3814)) ([7cdc243](https://github.com/DGEFP-1j1S/1j1s-front/commit/7cdc243e2cd47b3fbad93aa2e6d796fe8ffde197))
+* **ui:** dsfrisation carte structure accompagnement ([#3811](https://github.com/DGEFP-1j1S/1j1s-front/issues/3811)) ([f30f2e8](https://github.com/DGEFP-1j1S/1j1s-front/commit/f30f2e8398adb10b0238b4c863b6944253fc4f15))
+* **ux:** réinitialisation des valeurs des formulaires ([#3821](https://github.com/DGEFP-1j1S/1j1s-front/issues/3821)) ([dfbc53c](https://github.com/DGEFP-1j1S/1j1s-front/commit/dfbc53c93459d1f438f616ab5d07c91c66bebfa5))
+
+
+### Bug Fixes
+
+* exposants ([#3831](https://github.com/DGEFP-1j1S/1j1s-front/issues/3831)) ([f9b27fa](https://github.com/DGEFP-1j1S/1j1s-front/commit/f9b27fac4233cb6c58a516e5a54552d34bde7b87))
+* Homogénéiser les boutons sur la partie employeur ([#3833](https://github.com/DGEFP-1j1S/1j1s-front/issues/3833)) ([9b0619f](https://github.com/DGEFP-1j1S/1j1s-front/commit/9b0619fee9f358fe8b4ee0f770c58da5b8d245f2))
+
 ## [3.368.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.367.0...v3.368.0) (2026-11-23)
 
 
