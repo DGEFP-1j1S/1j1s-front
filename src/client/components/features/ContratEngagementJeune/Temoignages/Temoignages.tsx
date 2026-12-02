@@ -10,7 +10,7 @@ const temoignages = [
 		imageSrc: "/images/CEJ/vignette-kevin.jpg",
 		nom: "Kévin, 18 ans",
 		programme: [
-			"3 mois dans sa Mission Locale avec son conseiller qui lui proposera des ateliers collectifs pour travailler sur son projet professionnel et effectuer des stages en entreprise en bénéficiant d’une allocation de 561,68 euros par mois.",
+			"3 mois dans sa Mission Locale avec son conseiller qui lui proposera des ateliers collectifs pour travailler sur son projet professionnel et effectuer des stages en entreprise en bénéficiant d’une allocation de 566,17 euros par mois.",
 			"Intéressé par le sport, il pourra ensuite faire un service civique de 8 mois dans une association qui propose des activités sportives à des jeunes en difficulté.",
 			"Pour finir, avant de se lancer sur le marché du travail, il retournera dans sa Mission Locale pendant 1 mois pour préparer des entretiens d’embauche avec son conseiller et démarcher des entreprises.",
 			"Objectif : à la fin de son programme, Kévin aura trouvé un emploi dans un domaine dans lequel il s’épanouit.",
