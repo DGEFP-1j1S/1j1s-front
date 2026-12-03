@@ -29,7 +29,7 @@ export function PourQui() {
 					déjà engagées et bénéficiez de services inédits.
 				</p>
 				<div className="fr-pb-4w">
-					<ul className="fr-btns-group fr-btns-group--inline fr-btns-group--equisized">
+					<ul className="fr-btns-group fr-btns-group--lg fr-btns-group--inline fr-btns-group--equisized">
 						<li>
 							<Link className="fr-btn fr-btn--lg fr-mr-2w"
 										href="https://www.1jeune1mentor.fr/formulaire-mentor?1jeune1solution">Devenir
