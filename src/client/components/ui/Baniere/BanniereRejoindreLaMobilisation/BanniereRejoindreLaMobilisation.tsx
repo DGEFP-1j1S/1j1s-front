@@ -1,3 +1,4 @@
+import { ROUTES } from '~/pages/routes';
 import { Link } from '~/client/components/ui/Link/Link';
 
 export default function BanniereRejoindreLaMobilisation() {
@@ -8,7 +9,7 @@ export default function BanniereRejoindreLaMobilisation() {
 				jeunes</h2>
 			<p>Rejoignez les entreprises déjà engagées, et bénéficiez de services inédits : un accompagnement personnalisé si
 				vous le souhaitez et des aides pour communiquer, </p>
-			<Link className="fr-btn fr-btn--lg fr-btn--secondary" href="/les-entreprises-s-engagent">Rejoindre la
+			<Link className="fr-btn fr-btn--lg fr-btn--secondary" href={ROUTES.ENTREPRISES_SENGAGENT}>Rejoindre la
 				mobilisation</Link>
 		</section>
 	);

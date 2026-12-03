@@ -1,5 +1,6 @@
 import React, { FormEvent } from 'react';
 
+import { ROUTES } from '~/pages/routes';
 import { Button } from "~/client/dsfr";
 import { Champ } from '~/client/components/ui/Form/Champ/Champ';
 import { ComboboxCommune } from '~/client/components/ui/Form/Combobox/ComboboxCommune/ComboboxCommune';
@@ -163,8 +164,8 @@ export function FormulaireDemandeDeContactAccompagnement({
 
 			<p className="background--blue-light fr-p-2w">
 				Vous êtes informé que vos données à caractère personnel sont collectées et traitées par la DGEFP pour répondre
-				à votre demande. Pour en savoir plus vous pouvez consulter la <Link href="/confidentialite">politique de
-				confidentialité</Link> et les <Link href="/cgu">CGU</Link> de la DGEFP. En cliquant sur “Envoyer mes
+				à votre demande. Pour en savoir plus vous pouvez consulter la <Link href={ROUTES.CONFIDENTIALITE}>politique de
+				confidentialité</Link> et les <Link href={ROUTES.CGU}>CGU</Link> de la DGEFP. En cliquant sur “Envoyer mes
 				informations“ vos données seront transmises à la mission locale de la zone géographique dans laquelle vous
 				résidez pour que celle-ci prenne contact avec vous.
 			</p>

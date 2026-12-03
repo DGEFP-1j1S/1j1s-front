@@ -1,5 +1,5 @@
 import { Link } from '~/client/components/ui/Link/Link';
-
+import { ROUTES } from '~/pages/routes';
 import { HeaderNavigation } from './HeaderNavigation';
 
 export function Header() {
@@ -31,14 +31,14 @@ export function Header() {
 									</div>
 								</div>
 								<div className="fr-header__service">
-									<Link href="/" title="1jeune1solution (retour à l'accueil)">
+									<Link href={ROUTES.ACCUEIL} title="1jeune1solution (retour à l'accueil)">
 										<p className="fr-header__service-title">1jeune1solution</p>
 									</Link>
 								</div>
 							</div>
 							<div className="fr-header__tools">
 								<div className="fr-header__tools-links">
-									<a href="/application-mobile" className="fr-btn fr-text--sm">
+									<a href={ROUTES.APPLICATION_MOBILE} className="fr-btn fr-text--sm">
 										<span className="fr-icon-smartphone-line fr-mr-1w"/>
 										Découvrir l’application mobile
 									</a>

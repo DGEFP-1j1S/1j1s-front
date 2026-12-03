@@ -5,6 +5,7 @@ import useAnalytics from "~/client/hooks/useAnalytics";
 import analyticsPageFTConfig from "~/pages/contrat-engagement-jeune/je-suis-accompagne-e-par-france-travail.analytics";
 import { Link } from "~/client/components/ui/Link/Link";
 import { Carte } from "~/client/dsfr";
+import { ROUTES } from '~/pages/routes';
 
 export default function PageCEJAccompagneParFranceTravail() {
 	useAnalytics(analyticsPageFTConfig);
@@ -36,7 +37,7 @@ export default function PageCEJAccompagneParFranceTravail() {
 function Liens({ lienFranceTravail }: { lienFranceTravail: string}) {
 	return (<ul className="fr-btns-group fr-btns-group--inline-lg">
 		<li>
-			<Link className="fr-btn fr-btn--secondary" href="/contrat-engagement-jeune">Retour</Link>
+			<Link className="fr-btn fr-btn--secondary" href={ROUTES.CONTRAT_ENGAGEMENT_JEUNE}>Retour</Link>
 		</li>
 		<li>
 			<Link className="fr-btn" href={lienFranceTravail}>Contacter mon conseiller</Link>

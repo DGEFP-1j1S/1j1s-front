@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { type ReactNode } from 'react';
+import { ROUTES } from '~/pages/routes';
 
 export interface BreadcrumbItem {
 	label: ReactNode;
@@ -19,7 +20,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 			<div className="fr-collapse" id="breadcrumb-list">
 				<ol className="fr-breadcrumb__list">
 					<li>
-						<Link className="fr-breadcrumb__link" href="/">Accueil</Link>
+						<Link className="fr-breadcrumb__link" href={ROUTES.ACCUEIL}>Accueil</Link>
 					</li>
 					{items.map((item, index) => (
 						<li key={index}>

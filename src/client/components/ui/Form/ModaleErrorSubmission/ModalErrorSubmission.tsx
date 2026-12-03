@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { ROUTES } from '~/pages/routes';
 import { ButtonComponent } from '~/client/components/ui/Button/ButtonComponent';
 import { Link } from '~/client/components/ui/Link/Link';
 
@@ -29,7 +30,7 @@ export function ModalErrorSubmission({ isOpen, onClose, description, onBackToFor
 				}
 				<span className={styles.redirections}>
 					<ButtonComponent onClick={onBackToForm} label={'Retour au formulaire'} />
-					<Link className="fr-btn fr-btn--secondary" href="/">
+					<Link className="fr-btn fr-btn--secondary" href={ROUTES.ACCUEIL}>
 						Aller à l‘accueil
 					</Link>
 				</span>

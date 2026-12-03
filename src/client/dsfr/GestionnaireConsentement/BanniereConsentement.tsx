@@ -1,5 +1,5 @@
 import Link from 'next/link';
-
+import { ROUTES } from '~/pages/routes';
 import { Button } from '../Button';
 
 type BanniereConsentementProps = {
@@ -15,7 +15,7 @@ export function BanniereConsentement({ onAccepterTout, onRefuserTout, onPersonna
 			<div className="fr-consent-banner__content">
 				<p className="fr-text--sm">
 					Bienvenue ! Nous utilisons des cookies pour améliorer votre expérience et les services disponibles sur ce site.
-					Pour en savoir plus, visitez la page <Link href="/confidentialite" prefetch={false}>Politique de confidentialité</Link>.
+					Pour en savoir plus, visitez la page <Link href={ROUTES.CONFIDENTIALITE} prefetch={false}>Politique de confidentialité</Link>.
 					Vous pouvez, à tout moment, avoir le contrôle sur les cookies que vous souhaitez activer.
 				</p>
 			</div>
