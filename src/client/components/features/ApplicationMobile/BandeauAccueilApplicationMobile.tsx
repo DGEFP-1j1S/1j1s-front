@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { HtmlHeadingTag } from "~/client/components/props";
 import { Image } from "~/client/components/ui/Img";
 import { Link } from "~/client/components/ui/Link/Link";

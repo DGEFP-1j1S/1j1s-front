@@ -1,6 +1,6 @@
 import React, { FormEvent } from 'react';
 
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Button } from "~/client/dsfr";
 import { Champ } from '~/client/components/ui/Form/Champ/Champ';
 import { ComboboxCommune } from '~/client/components/ui/Form/Combobox/ComboboxCommune/ComboboxCommune';

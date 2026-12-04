@@ -1,4 +1,4 @@
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Link } from '~/client/components/ui/Link/Link';
 
 export default function BanniereRejoindreLaMobilisation() {

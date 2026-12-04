@@ -13,7 +13,7 @@ import {
 } from '~/client/components/features/CampagneApprentissage/RaisonsDeChoisirApprentissage/RaisonsDeChoisirApprentissage';
 import { HeroWithIllustration } from '~/client/components/ui/Hero/Hero';
 import { Link } from '~/client/components/ui/Link/Link';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 
 export function CampagneApprentissageEntreprises() {
 	const raisons: Raisons[] = [

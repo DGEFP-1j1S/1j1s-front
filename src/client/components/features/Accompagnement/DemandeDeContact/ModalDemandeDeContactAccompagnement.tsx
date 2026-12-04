@@ -3,7 +3,7 @@ import React, { useId } from 'react';
 import {
 	FormulaireDemandeDeContactAccompagnement,
 } from '~/client/components/features/Accompagnement/DemandeDeContact/Formulaire/FormulaireDemandeDeContactAccompagnement';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Button, Modal } from "~/client/dsfr";
 import { Link } from '~/client/components/ui/Link/Link';
 import {

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Finalite, ServiceConsentement } from '~/client/services/cookies/cookies.service';
 
 import { Button } from '../Button';

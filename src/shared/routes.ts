@@ -8,9 +8,7 @@ export const Routes = {
 	APPRENTISSAGE_ENTREPRISES: '/apprentissage-entreprises',
 	BENEVOLAT: '/benevolat',
 	CGU: '/cgu',
-	CGU_SERVICES: '/cgu#3.-services',
 	CONFIDENTIALITE: '/confidentialite',
-	CONSEILS: '/logements/conseils',
 	CONTRAT_ENGAGEMENT_JEUNE: '/contrat-engagement-jeune',
 	CREER_MON_CV: '/creer-mon-cv',
 	DECOUVRIR_METIERS: '/decouvrir-les-metiers',
@@ -19,7 +17,7 @@ export const Routes = {
 	ENTREPRENDRE: '/entreprendre',
 	ENTREPRISES_SENGAGENT: '/les-entreprises-s-engagent',
 	ESPACE_JEUNE: '/espace-jeune',
-	EUROPE: '/experience-europe',
+	EXPERIENCE_EUROPE: '/experience-europe',
 	EVENEMENTS: '/evenements',
 	FAQ: '/faq',
 	FAQ_APPRENTISSAGE: '/faq/apprentissage-employeurs-apprentis',
@@ -46,13 +44,20 @@ export const Routes = {
 	MYJOBGLASSES: '/myjobglasses',
 	SERVICE_CIVIQUE: '/service-civique',
 	SERVICES_JEUNES: '/services-jeunes',
+	STAGES: '/stages',
+	STAGES_3E_ET_2DE: '/stages-3e-et-2de',
+	UN_JEUNE_UN_PERMIS: '/1jeune1permis',
+};
+
+export const RoutesAvecAncre = {
+	CGU_SERVICES: '/cgu#3.-services',
+}
+
+export const RoutesAvecParams = {
 	SERVICES_JEUNES_ACCOMPAGNEMENT: '/services-jeunes?filtre=accompagnement',
 	SERVICES_JEUNES_AIDES_FINANCIERES: '/services-jeunes?filtre=aidesFinancieres',
 	SERVICES_JEUNES_ENGAGEMENT: '/services-jeunes?filtre=engagement',
 	SERVICES_JEUNES_FORMATION: '/services-jeunes?filtre=orienterFormer',
 	SERVICES_JEUNES_LOGEMENT: '/services-jeunes?filtre=logement',
 	SERVICES_JEUNES_VIE_PROFESSIONNELLE: '/services-jeunes?filtre=vieProfessionnelle',
-	STAGES: '/stages',
-	STAGES_3E_ET_2DE: '/stages-3e-et-2de',
-	UN_JEUNE_UN_PERMIS: '/1jeune1permis',
-};
+}

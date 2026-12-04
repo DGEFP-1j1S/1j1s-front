@@ -7,7 +7,7 @@ import schoolSvg from 'public/images/dsfr/school.svg';
 import mentalDisabilitiesSvg from 'public/images/dsfr/mental-disabilities.svg';
 import React from 'react';
 
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Image } from '~/client/components/ui/Img';
 import { Head } from '~/client/components/head/Head';
 import { Container } from '~/client/components/layouts/Container/Container';
@@ -104,7 +104,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 		{
 			children: <>Retrouvez des offres d’emploi, des stages, des VIE | VIA et des aides financières pour une expérience en Europe</>,
 			imageUrl: "/images/europe.webp",
-			link: Routes.EUROPE,
+			link: Routes.EXPERIENCE_EUROPE,
 			title: "Expérience en Europe",
 		},
 	].filter((cardContent) => cardContent !== undefined);

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { type ReactNode } from 'react';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 
 export interface BreadcrumbItem {
 	label: ReactNode;

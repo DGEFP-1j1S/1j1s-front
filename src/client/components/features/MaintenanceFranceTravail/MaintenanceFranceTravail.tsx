@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import styles from '~/client/components/features/MaintenanceFranceTravail/MaintenanceFranceTravail.module.scss';
 import { Image } from '~/client/components/ui/Img';
 import { Link } from '~/client/components/ui/Link/Link';

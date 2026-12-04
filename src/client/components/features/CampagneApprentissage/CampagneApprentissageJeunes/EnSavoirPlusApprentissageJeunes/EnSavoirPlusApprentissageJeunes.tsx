@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Container } from 'src/client/components/layouts/Container/Container';
 import { Link } from '~/client/components/ui/Link/Link';
 

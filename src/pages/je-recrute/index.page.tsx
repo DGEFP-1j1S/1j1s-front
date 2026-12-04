@@ -6,7 +6,7 @@ import { Carte, Tuile } from "~/client/dsfr";
 import useAnalytics from "~/client/hooks/useAnalytics";
 import analytics from "~/pages/je-recrute/index.analytics";
 import { LBA_RECRUTEUR_URL } from "~/shared/lbaLandingUrls";
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 
 export default function JeRecrutePage() {
 	useAnalytics(analytics);

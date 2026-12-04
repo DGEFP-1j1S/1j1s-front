@@ -1,5 +1,5 @@
 import { Link } from '~/client/components/ui/Link/Link';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { HeaderNavigation } from './HeaderNavigation';
 
 export function Header() {

@@ -5,7 +5,7 @@ import useAnalytics from "~/client/hooks/useAnalytics";
 import analyticsPageFTConfig from "~/pages/contrat-engagement-jeune/je-suis-accompagne-e-par-france-travail.analytics";
 import { Link } from "~/client/components/ui/Link/Link";
 import { Carte } from "~/client/dsfr";
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 
 export default function PageCEJAccompagneParFranceTravail() {
 	useAnalytics(analyticsPageFTConfig);

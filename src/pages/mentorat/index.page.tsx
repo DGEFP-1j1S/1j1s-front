@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Head } from '~/client/components/head/Head';
 import { Banner } from '~/client/components/ui/Hero/Hero';
 import { Image } from '~/client/components/ui/Img';

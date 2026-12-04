@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from 'src/client/components/layouts/Container/Container';
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Link } from '~/client/components/ui/Link/Link';
 
 import styles from './EnSavoirPlusApprentissageEntreprises.module.scss';

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Link } from '~/client/components/ui/Link/Link';
 import { Carte } from "~/client/dsfr";
 

@@ -1,4 +1,4 @@
-import { Routes } from '~/pages/routes';
+import { Routes } from '~/shared/routes';
 import { Carte } from '~/client/dsfr';
 import { Head } from '~/client/components/head/Head';
 import { HeroWithButtonLink } from '~/client/components/ui/Hero/HeroWithButtonLink';
