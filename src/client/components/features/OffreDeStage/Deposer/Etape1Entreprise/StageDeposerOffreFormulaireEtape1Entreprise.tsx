@@ -15,18 +15,11 @@ import {
 	StageDeposerOffreEtape1PersistenceService,
 } from '~/client/services/stageDeposerOffreEtape1Persistence/stageDeposerOffreEtape1Persistence.service';
 import { URL_DEPOSER_OFFRE } from '~/pages/stages/deposer-offre/index.page';
+import { validerEmail } from '~/client/utils/validation.util';
 import { emailRegex } from '~/shared/emailRegex';
 import { Callout } from "~/client/dsfr/Callout";
 
 const URL_REGEX = '(https?:\\/\\/(?:www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*))';
-const MESSAGE_ERREUR_EMAIL = "Veuillez saisir une adresse e-mail valide, au format bernard@email.fr";
-
-function validerEmail(value: string | number | readonly string[] | undefined): string {
-	const email = String(value ?? "").trim();
-	if (email === "" || new RegExp(emailRegex).test(email)) return "";
-	return MESSAGE_ERREUR_EMAIL;
-}
-
 const MESSAGE_ERREUR_URL = "Veuillez saisir une URL commençant par http:// ou https://";
 
 function validerUrl(value: string | number | readonly string[] | undefined): string {

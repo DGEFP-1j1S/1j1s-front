@@ -1,5 +1,6 @@
 import React, { FormEvent } from 'react';
 
+import { validerEmail, validerTelephone } from '~/client/utils/validation.util';
 import { Routes } from '~/shared/routes';
 import { Button } from "~/client/dsfr";
 import { Champ } from '~/client/components/ui/Form/Champ/Champ';
@@ -27,27 +28,11 @@ interface FormulaireDemandeDeContactAccompagnementProps {
 	onFailure: () => void;
 }
 
-const MESSAGE_ERREUR_EMAIL = "Veuillez saisir une adresse e-mail valide, au format bernard@email.fr";
-
-function validerEmail(value: string | number | readonly string[] | undefined): string {
-	const email = String(value ?? "").trim();
-	if (email === "" || new RegExp(emailRegex).test(email)) return "";
-	return MESSAGE_ERREUR_EMAIL;
-}
-
-const MESSAGE_ERREUR_TELEPHONE = "Veuillez saisir un numéro de téléphone valide, au format 0606060606";
-
-function validerTelephone(value: string | number | readonly string[] | undefined): string {
-	const telephone = String(value ?? "").trim();
-	if (telephone === "" || new RegExp(telFrRegex).test(telephone)) return "";
-	return MESSAGE_ERREUR_TELEPHONE;
-}
-
 export function FormulaireDemandeDeContactAccompagnement({
 																													 contactEtablissementAccompagnement,
 																													 onSuccess,
 																													 onFailure,
-																												 }: FormulaireDemandeDeContactAccompagnementProps) {
+																											 }: FormulaireDemandeDeContactAccompagnementProps) {
 	const etablissementAccompagnementService = useDependency<EtablissementAccompagnementService>('établissementAccompagnementService');
 
 	async function envoyerFormulaire(event: FormEvent<HTMLFormElement>) {
