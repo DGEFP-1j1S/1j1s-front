@@ -7,7 +7,7 @@ import schoolSvg from 'public/images/dsfr/school.svg';
 import mentalDisabilitiesSvg from 'public/images/dsfr/mental-disabilities.svg';
 import React from 'react';
 
-import { ROUTES } from '~/pages/routes'
+import { Routes } from '~/pages/routes';
 import { Image } from '~/client/components/ui/Img';
 import { Head } from '~/client/components/head/Head';
 import { Container } from '~/client/components/layouts/Container/Container';
