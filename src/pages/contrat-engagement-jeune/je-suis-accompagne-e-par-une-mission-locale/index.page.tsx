@@ -8,6 +8,7 @@ import { Head } from "~/client/components/head/Head";
 import { FormulaireEtapeLayout } from "~/client/components/layouts/FormulaireEtape/FormulaireEtapeLayout";
 import useAnalytics from "~/client/hooks/useAnalytics";
 import analyticsPageMLConfig from "~/pages/contrat-engagement-jeune/je-suis-accompagne-e-par-une-mission-locale/index.analytics";
+import { Routes } from "~/shared/routes";
 
 export default function PageCEJAccompagneParMissionLocale() {
 	useAnalytics(analyticsPageMLConfig);
@@ -33,12 +34,13 @@ export default function PageCEJAccompagneParMissionLocale() {
 					<div className="fr-card fr-p-3w fr-p-md-5w fr-mb-9w">
 						<p className="fr-text--lg fr-text--bold">
 							Vous pouvez bénéficier du Contrat d’Engagement Jeune.
-							<br />
+						</p>
+						<p className="fr-text--lg fr-text--bold">
 							Renseignez les informations suivantes pour qu’un conseiller de la Mission Locale la plus proche de chez vous vous contacte à propos du Contrat d’Engagement Jeune.
 						</p>
 						<p>Sauf mention contraire (optionnel), tous les champs sont obligatoires</p>
 						<FormulaireMissionLocale
-							onSuccess={() => router.push("/contrat-engagement-jeune/je-suis-accompagne-e-par-une-mission-locale/confirmation")}
+							onSuccess={() => router.push(Routes.CONTRAT_ENGAGEMENT_JEUNE_MISSION_LOCALE_CONFIRMATION)}
 						/>
 					</div>
 				</FormulaireEtapeLayout>

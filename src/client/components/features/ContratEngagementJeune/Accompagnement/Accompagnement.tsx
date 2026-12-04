@@ -1,6 +1,7 @@
 import React from "react";
 
 import { Link } from "~/client/components/ui/Link/Link";
+import { Routes } from "~/shared/routes";
 
 interface Situation {
 	href: string;
@@ -8,8 +9,8 @@ interface Situation {
 }
 
 const situations: Situation[] = [
-	{ href: "/contrat-engagement-jeune/je-suis-accompagne-e-par-france-travail", title: "Je suis accompagné(e) par France Travail" },
-	{ href: "/contrat-engagement-jeune/je-suis-accompagne-e-par-une-mission-locale", title: "Je suis accompagné(e) par une Mission Locale" },
+	{ href: Routes.CONTRAT_ENGAGEMENT_JEUNE_FRANCE_TRAVAIL, title: "Je suis accompagné(e) par France Travail" },
+	{ href: Routes.CONTRAT_ENGAGEMENT_JEUNE_MISSION_LOCALE, title: "Je suis accompagné(e) par une Mission Locale" },
 	{ href: "#", title: "Je ne bénéficie d’aucun accompagnement" },
 ];
 

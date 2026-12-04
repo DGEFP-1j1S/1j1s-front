@@ -9,8 +9,10 @@ import { useDependency } from "~/client/context/dependenciesContainer.context";
 import { Button } from "~/client/dsfr";
 import { ageOptions } from "~/client/domain/selectAgeData";
 import { DemandeDeContactService } from "~/client/services/demandeDeContact/demandeDeContact.service";
+import { validerEmail, validerTelephone } from "~/client/utils/validation.util";
 import { isSuccess } from "~/server/errors/either";
 import { emailRegex } from "~/shared/emailRegex";
+import { Routes } from "~/shared/routes";
 import { telFrRegex } from "~/shared/telRegex";
 
 interface FormulaireMissionLocaleProps {
@@ -73,7 +75,7 @@ export function FormulaireMissionLocale({ onSuccess }: FormulaireMissionLocalePr
 							Adresse e-mail
 							<Champ.Label.Complement>Exemple : jean.dupont@gmail.com</Champ.Label.Complement>
 						</Champ.Label>
-						<Champ.Input name="mail" render={Input} required pattern={emailRegex} type="email" autoComplete="email" />
+						<Champ.Input name="mail" render={Input} required pattern={emailRegex} validation={validerEmail} type="email" autoComplete="email" />
 						<Champ.Error />
 					</Champ>
 				</div>
@@ -83,7 +85,7 @@ export function FormulaireMissionLocale({ onSuccess }: FormulaireMissionLocalePr
 							Numéro de téléphone
 							<Champ.Label.Complement>Exemple : 0606060606</Champ.Label.Complement>
 						</Champ.Label>
-						<Champ.Input name="phone" render={Input} required pattern={telFrRegex} type="tel" autoComplete="tel" />
+						<Champ.Input name="phone" render={Input} required pattern={telFrRegex} validation={validerTelephone} type="tel" autoComplete="tel" />
 						<Champ.Error />
 					</Champ>
 				</div>
@@ -106,8 +108,8 @@ export function FormulaireMissionLocale({ onSuccess }: FormulaireMissionLocalePr
 				<p className="fr-callout__title">Informations</p>
 				<p className="fr-callout__text fr-text--sm">
 					Vous êtes informé que vos données à caractère personnel sont collectées et traitées par la DGEFP afin de les
-					transférer à France Travail. Pour en savoir plus vous pouvez consulter la <Link href="/confidentialite">politique de
-					confidentialité</Link> et les <Link href="/cgu">CGU</Link> de la DGEFP.
+					transférer à France Travail. Pour en savoir plus vous pouvez consulter la <Link href={Routes.CONFIDENTIALITE}>politique de
+					confidentialité</Link> et les <Link href={Routes.CGU}>CGU</Link> de la DGEFP.
 				</p>
 			</div>
 
@@ -119,7 +121,7 @@ export function FormulaireMissionLocale({ onSuccess }: FormulaireMissionLocalePr
 
 			<ul className="fr-btns-group fr-btns-group--inline-md">
 				<li>
-					<Link className="fr-btn fr-btn--secondary" href="/contrat-engagement-jeune">Retour</Link>
+					<Link className="fr-btn fr-btn--secondary" href={Routes.CONTRAT_ENGAGEMENT_JEUNE}>Retour</Link>
 				</li>
 				<li>
 					<Button type="submit" disabled={isLoading} label={isLoading ? "Envoi en cours" : "Envoyer la demande"} />
