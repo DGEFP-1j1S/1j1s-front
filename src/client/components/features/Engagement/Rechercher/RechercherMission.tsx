@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { ROUTES } from '~/pages/routes';
+import { Routes } from '~/pages/routes';
 import { BanniereMission } from '~/client/components/features/Engagement/Rechercher/BanniereMission';
 import {
 	FormulaireRechercheMissionEngagement,
@@ -146,7 +146,7 @@ export function RechercherMission(props: RechercherMissionProps) {
 					listeSolutionElement={<ListeMissions resultatList={missionList} isServiceCivique={isServiceCivique} />}
 					footnote={(
 						<Footnote htmlFor="partenaires-reference" id="partenaires">
-							les annonces listées ci-dessus nous sont fournies par nos partenaires (<a href={ROUTES.CGU_SERVICES}>liste disponible dans les <abbr title="Conditions Générales d'Utilisation">CGU</abbr></a>)
+							les annonces listées ci-dessus nous sont fournies par nos partenaires (<a href={Routes.CGU_SERVICES}>liste disponible dans les <abbr title="Conditions Générales d'Utilisation">CGU</abbr></a>)
 						</Footnote>
 					)} />
 				{isServiceCivique ? (

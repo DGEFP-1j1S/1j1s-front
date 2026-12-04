@@ -3,7 +3,7 @@ import React, { useId } from 'react';
 import {
 	FormulaireDemandeDeContactAccompagnement,
 } from '~/client/components/features/Accompagnement/DemandeDeContact/Formulaire/FormulaireDemandeDeContactAccompagnement';
-import { ROUTES } from '~/pages/routes';
+import { Routes } from '~/pages/routes';
 import { Button, Modal } from "~/client/dsfr";
 import { Link } from '~/client/components/ui/Link/Link';
 import {
@@ -54,7 +54,7 @@ export function ModalDemandeDeContactAccompagnement({ contactÉtablissementAccom
 					<h1 className="fr-h2">Une erreur est survenue lors de l‘envoi du formulaire</h1>
 					<Button className="fr-btn fr-mr-2w" label="Retour au formulaire" data-fr-opened="false"
 									aria-controls={modaleId} type="button"/>
-					<Link className="fr-btn fr-btn--secondary" href={ROUTES.ACCUEIL}>
+					<Link className="fr-btn fr-btn--secondary" href={Routes.ACCUEIL}>
 						Aller à l‘accueil
 					</Link>
 				</div>

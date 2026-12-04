@@ -67,19 +67,19 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			{
 			children: <>Plus de 300 000 offres d’emplois sélectionnées spécialement pour vous</>,
 			imageUrl: '/images/emploi.webp',
-			link: ROUTES.EMPLOIS,
+			link: Routes.EMPLOIS,
 			title: 'Emplois',
 		},
 		{
 			children: <>Plus de 20 000 offres de stages sélectionnées spécialement pour vous</>,
 			imageUrl: '/images/stage.webp',
-			link: ROUTES.STAGES,
+			link: Routes.STAGES,
 			title: 'Stages d’études',
 		},
 		isStages3eEt2deVisible ? {
 			children: <>Des milliers d’entreprises prêtes à vous accueillir pour votre stage de 3<sup>e</sup> et 2<sup>de</sup></>,
 			imageUrl: "/images/stages-3eme/stages-3eme.webp",
-			link: ROUTES.STAGES_3E_ET_2DE,
+			link: Routes.STAGES_3E_ET_2DE,
 			title: <>Stages de 3<sup>e</sup> et 2<sup>de</sup></>,
 		} : undefined,
 		{
@@ -92,19 +92,19 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 			{
 				children: <>Des milliers d‘offres de jobs d‘été sélectionnées pour vous (durée maximale de 2 mois)</>,
 				imageUrl: "/images/jobs-ete.webp",
-				link: ROUTES.JOBS_ETE,
+				link: Routes.JOBS_ETE,
 				title: "Jobs d’été",
 			} : undefined,
 		{
 			children: <>Plus de 10 000 offres d’emploi compatibles avec vos études (moins de 15h par semaine)</>,
 			imageUrl: "/images/jobs-étudiant.webp",
-			link: ROUTES.JOBS_ETUDIANTS,
+			link: Routes.JOBS_ETUDIANTS,
 			title: "Jobs étudiants",
 		},
 		{
 			children: <>Retrouvez des offres d’emploi, des stages, des VIE | VIA et des aides financières pour une expérience en Europe</>,
 			imageUrl: "/images/europe.webp",
-			link: ROUTES.EUROPE,
+			link: Routes.EUROPE,
 			title: "Expérience en Europe",
 		},
 	].filter((cardContent) => cardContent !== undefined);
@@ -113,25 +113,25 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 		isFormationsInitalesVisible ? {
 			children: <>Plus de 6 000 formations accessibles pour réaliser votre projet et trouver un emploi</>,
 			imageUrl: "/images/formations-initiales.webp",
-			link: ROUTES.FORMATIONS_INITIALES,
+			link: Routes.FORMATIONS_INITIALES,
 			title: "Formations initiales",
 		} : undefined,
 		{
 			children: <>Plus de 40 000 formations accessibles pour réaliser votre projet et trouver un emploi</>,
 			imageUrl: "/images/formations-apprentissage.webp",
-			link: ROUTES.FORMATIONS_APPRENTISSAGE,
+			link: Routes.FORMATIONS_APPRENTISSAGE,
 			title: "Formations en apprentissage",
 		},
 		{
 			children: <>Parcourez plus de 700 fiches métiers et trouvez celui qui vous correspond</>,
 			imageUrl: "/images/métiers.webp",
-			link: ROUTES.DECOUVRIR_METIERS,
+			link: Routes.DECOUVRIR_METIERS,
 			title: "Découvrir les métiers",
 		},
 		{
 			children: <>Des centaines d’événements de recrutement pour tous les jeunes, partout en France</>,
 			imageUrl: "/images/évènements.webp",
-			link: ROUTES.EVENEMENTS,
+			link: Routes.EVENEMENTS,
 			title: "Participer à des évènements",
 		},
 	].filter((cardContent) => cardContent !== undefined);
@@ -140,13 +140,13 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 		{
 			children: <>Réalisez une mission d’engagement civique courte auprès d’organisations publiques ou associatives</>,
 			imageUrl: "/images/bénévolat.webp",
-			link: ROUTES.BENEVOLAT,
+			link: Routes.BENEVOLAT,
 			title: "Bénévolat",
 		},
 		{
 			children: <>Réalisez une mission citoyenne de 6 à 12 mois donnant le droit à une indemnisation</>,
 			imageUrl: "/images/service-civique.webp",
-			link: ROUTES.SERVICE_CIVIQUE,
+			link: Routes.SERVICE_CIVIQUE,
 			title: "Service civique",
 		},
 	];
@@ -155,19 +155,19 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 		{
 			children: <>Trouvez votre logement étudiant ou votre location jeune actif partout en France</>,
 			imageUrl: "/images/logement-annonces.webp",
-			link: ROUTES.LOGEMENT.ANNONCES,
+			link: Routes.LOGEMENT.ANNONCES,
 			title: "Annonces",
 		},
 		{
 			children: <>Découvrez les aides auxquelles vous avez droit pour votre logement</>,
 			imageUrl: "/images/logement-aides-financieres.webp",
-			link: ROUTES.LOGEMENT.AIDES_LOGEMENT,
+			link: Routes.LOGEMENT.AIDES_LOGEMENT,
 			title: "Aides financières au logement",
 		},
 		{
 			children: <>Découvrez tous nos conseils sur les logements : dossier locatif, garants...</>,
 			imageUrl: "/images/logement-conseils.webp",
-			link: ROUTES.LOGEMENT.CONSEILS,
+			link: Routes.LOGEMENT.CONSEILS,
 			title: "Découvrir tous nos conseils",
 		},
 	];
@@ -176,31 +176,31 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 		isMyJobGlassesVisible ? {
 			children: <>82 000 professionnels se rendent disponibles pour répondre à vos questions sur leur métier</>,
 			imageUrl: "/images/myjobglasses.webp",
-			link: ROUTES.MYJOBGLASSES,
+			link: Routes.MYJOBGLASSES,
 			title: "J’échange avec un professionnel",
 		} : undefined,
 		{
 			children: <>Un parcours personnalisé pour vous aider à définir votre projet et trouver un emploi</>,
 			imageUrl: "/images/cej.webp",
-			link: ROUTES.CONTRAT_ENGAGEMENT_JEUNE,
+			link: Routes.CONTRAT_ENGAGEMENT_JEUNE,
 			title: "Contrat d’Engagement Jeune (CEJ)",
 		},
 		{
 			children: <>Une association vous recontacte pour vous proposer le programme de mentorat adapté à vos besoins</>,
 			imageUrl: "/images/mentorat.webp",
-			link: ROUTES.MENTORAT,
+			link: Routes.MENTORAT,
 			title: "Echanger avec un mentor",
 		},
 		{
 			children: <>Retrouvez les structures proches de chez vous pouvant vous aider dans vos démarches ou votre parcours</>,
 			imageUrl: "/images/accompagnement-structure.webp",
-			link: ROUTES.ACCOMPAGNEMENT,
+			link: Routes.ACCOMPAGNEMENT,
 			title: "Trouver une structure d’accompagnement",
 		},
 		{
 			children: <>Retrouvez les conseils, outils et structures d’accompagnement pour vous aider à entreprendre</>,
 			imageUrl: "/images/entrepreneurs.webp",
-			link: ROUTES.ENTREPRENDRE,
+			link: Routes.ENTREPRENDRE,
 			title: "Entreprendre : financements, aides et accompagnement",
 		},
 	].filter((cardContent) => cardContent !== undefined);
@@ -209,19 +209,19 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 		{
 			children: <>Avec Aides Jeunes, trouvez les aides auxquelles vous avez droit : logement, santé, mobilité, emploi, culture, etc.</>,
 			imageUrl: "/images/aides-financières.webp",
-			link: ROUTES.MES_AIDES,
+			link: Routes.MES_AIDES,
 			title: "Simulateur d’aides financières",
 		},
 		is1Jeune1PermisVisible ? {
 			children: <>Découvrez les aides auxquelles vous avez droit pour passer votre permis de conduire</>,
 			imageUrl: "/images/1jeune1permis.webp",
-			link: ROUTES.UN_JEUNE_UN_PERMIS,
+			link: Routes.UN_JEUNE_UN_PERMIS,
 			title: "Aides au permis de conduire",
 		} : undefined,
 		{
 			children: <>Mettez en avant vos compétences dans un CV, même si vous pensez ne pas avoir d’expérience</>,
 			imageUrl: "/images/créer-son-cv.webp",
-			link: ROUTES.CREER_MON_CV,
+			link: Routes.CREER_MON_CV,
 			title: "Je crée mon CV personnalisé",
 		},
 	].filter((cardContent) => cardContent !== undefined);
@@ -254,7 +254,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 							<h1>À chacun<br/> sa solution</h1>
 							<p>Vous avez entre 15 et 30 ans ? Découvrez toutes les solutions pour votre avenir !</p>
 							{ isOldEspaceJeuneActif && 
-								<Link href={ROUTES.ESPACE_JEUNE} className='fr-btn'>
+								<Link href={Routes.ESPACE_JEUNE} className='fr-btn'>
 									Voir toutes les actualités
 								</Link>
 							}
@@ -294,7 +294,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 										return ( <li key={index}>{carte}</li> );},
 									)}
 								</ul>
-								<Link href={ROUTES.ACTUALITES} appearance={'asSecondaryButton'}>
+								<Link href={Routes.ACTUALITES} appearance={'asSecondaryButton'}>
 								Voir toutes les actualités
 									<Link.Icon />
 								</Link>

@@ -1,4 +1,4 @@
-import { ROUTES } from '~/pages/routes';
+import { Routes } from '~/pages/routes';
 import { Carte } from '~/client/dsfr';
 import { Head } from '~/client/components/head/Head';
 import { HeroWithButtonLink } from '~/client/components/ui/Hero/HeroWithButtonLink';
@@ -21,7 +21,7 @@ export default function AidesLogement() {
             pour votre logement mais aussi votre mobilité, vos vacances, votre santé... et bien plus encore !
             Tout cela à portée de clic et en moins de 5 minutes."
 					buttonLabel="Découvrir mes aides"
-					buttonHref={ROUTES.MES_AIDES}
+					buttonHref={Routes.MES_AIDES}
 					imgSrc="/images/aides-au-logement.webp"
 					additionalInformation={additionalInformation()} />
 				<ServiceCardList heading="Découvrez vos aides" aria-label="Découvrez vos aides">

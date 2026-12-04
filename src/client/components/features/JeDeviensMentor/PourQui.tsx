@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ROUTES } from '~/pages/routes';
+import { Routes } from '~/pages/routes';
 import { Banner } from "~/client/components/ui/Hero/Hero";
 import { Link } from '~/client/components/ui/Link/Link';
 
@@ -37,7 +37,7 @@ export function PourQui() {
 								mentor</Link>
 						</li>
 						<li>
-							<Link className="fr-btn fr-btn--lg fr-btn--secondary" href={ROUTES.ENTREPRISES_SENGAGENT}>Engager mon
+							<Link className="fr-btn fr-btn--lg fr-btn--secondary" href={Routes.ENTREPRISES_SENGAGENT}>Engager mon
 								entreprise</Link>
 						</li>
 					</ul>

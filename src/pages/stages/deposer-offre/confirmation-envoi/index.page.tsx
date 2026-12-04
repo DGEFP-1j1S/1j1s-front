@@ -1,4 +1,4 @@
-import { ROUTES } from '~/pages/routes';
+import { Routes } from '~/pages/routes';
 import { Head } from '~/client/components/head/Head';
 import { Banner } from "~/client/components/ui/Hero/Hero";
 import { Link } from "~/client/components/ui/Link/Link";
@@ -24,7 +24,7 @@ export default function DeposerOffreStageEnvoyePage() {
                             </Link>
                         </li>
                         <li>
-                            <Link href={ROUTES.ACCUEIL} className="fr-btn fr-btn--secondary">
+                            <Link href={Routes.ACCUEIL} className="fr-btn fr-btn--secondary">
                                 Retourner à l’accueil
                             </Link>
                         </li>

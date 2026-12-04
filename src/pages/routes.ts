@@ -1,4 +1,4 @@
-export const ROUTES = {
+export const Routes = {
 	ACCESSIBILITE: '/accessibilite',
 	ACCUEIL: '/',
 	ACCOMPAGNEMENT: '/accompagnement',
@@ -19,8 +19,8 @@ export const ROUTES = {
 	ENTREPRENDRE: '/entreprendre',
 	ENTREPRISES_SENGAGENT: '/les-entreprises-s-engagent',
 	ESPACE_JEUNE: '/espace-jeune',
-	EUROPE: '/europe',
-	EVENEMENTS: 'evenements',
+	EUROPE: '/experience-europe',
+	EVENEMENTS: '/evenements',
 	FAQ: '/faq',
 	FAQ_APPRENTISSAGE: '/faq/apprentissage-employeurs-apprentis',
 	FAQ_APPRENTISSAGE_PARENTS: '/faq/apprentissage-parents-enfants',

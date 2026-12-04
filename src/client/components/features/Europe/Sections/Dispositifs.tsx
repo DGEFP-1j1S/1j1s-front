@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ROUTES } from '~/pages/routes';
+import { Routes } from '~/pages/routes';
 import { Link } from '~/client/components/ui/Link/Link';
 import { Carte } from "~/client/dsfr";
 
@@ -113,7 +113,7 @@ function AidesFinancieresCardContent() {
 			titreAs="h3"
 			titre="Vous cherchez une aide financière pour vivre une expérience en Europe ?"
 			footer={
-				<Link className="fr-btn fr-btn--icon-right fr-icon-arrow-right-line" href={ROUTES.MES_AIDES}>
+				<Link className="fr-btn fr-btn--icon-right fr-icon-arrow-right-line" href={Routes.MES_AIDES}>
 					Faire une simulation d’aides
 				</Link>
 			}>
