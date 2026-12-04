@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
+import { Routes } from '~/shared/routes';
 import { Finalite, ServiceConsentement } from '~/client/services/cookies/cookies.service';
 
 import { Button } from '../Button';
@@ -91,7 +92,7 @@ export function PanneauConsentement({ estOuvert, finalites, onFermer, onConfirme
 									<div className="fr-consent-service fr-consent-manager__header">
 										<fieldset className="fr-fieldset">
 											<legend className="fr-consent-service__title">
-												Préférences pour tous les services. <Link href="/confidentialite" prefetch={false}>Politique de confidentialité</Link>
+												Préférences pour tous les services. <Link href={Routes.CONFIDENTIALITE} prefetch={false}>Politique de confidentialité</Link>
 											</legend>
 											<div className="fr-consent-service__radios">
 												<RadioConsentement

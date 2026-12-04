@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { Routes } from '~/shared/routes';
 import { Carte } from "~/client/dsfr";
 import { Link } from '~/client/components/ui/Link/Link';
 
@@ -38,7 +39,7 @@ export function MonEspaceEntreprise() {
 							titre="Vous souhaitez vous engager ?"
 							footer={<Link
 								className="fr-btn fr-btn--lg fr-btn--secondary"
-								href="/les-entreprises-s-engagent"
+								href={Routes.ENTREPRISES_SENGAGENT}
 							>
 								Rejoindre la mobilisation
 							</Link>}

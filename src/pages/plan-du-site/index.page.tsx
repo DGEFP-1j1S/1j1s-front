@@ -1,5 +1,6 @@
 import React from "react";
 
+import { Routes } from '~/shared/routes';
 import { Head } from '~/client/components/head/Head';
 import {
 	isNavigationItem,
@@ -57,15 +58,15 @@ export default function PagePlanDuSite() {
 
 						<li>
 							{isServicesJeunesVisibles ?
-								<Link href="/services-jeunes">Services Jeunes</Link> :
-								<Link href="/espace-jeune">Espace Jeune</Link>
+								<Link href={Routes.SERVICES_JEUNES}>Services Jeunes</Link> :
+								<Link href={Routes.ESPACE_JEUNE}>Espace Jeune</Link>
 							}
 						</li>
-						<li><Link href="/faq">Foire aux questions</Link></li>
-						<li><Link href="/cgu">Conditions Générales d’utilisation</Link></li>
-						<li><Link href="/accessibilite">Accessibilité : Partiellement conforme</Link></li>
-						<li><Link href="/mentions-legales">Mentions légales</Link></li>
-						<li><Link href="/confidentialite">Politique de confidentialité</Link></li>
+						<li><Link href={Routes.FAQ}>Foire aux questions</Link></li>
+						<li><Link href={Routes.CGU}>Conditions Générales d’utilisation</Link></li>
+						<li><Link href={Routes.ACCESSIBILITE}>Accessibilité : Partiellement conforme</Link></li>
+						<li><Link href={Routes.MENTIONS_LEGALES}>Mentions légales</Link></li>
+						<li><Link href={Routes.CONFIDENTIALITE}>Politique de confidentialité</Link></li>
 					</ul>
 				</div>
 			</main>

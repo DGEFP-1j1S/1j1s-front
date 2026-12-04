@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { Routes } from '~/shared/routes';
 import { Head } from '~/client/components/head/Head';
 import { Banner } from '~/client/components/ui/Hero/Hero';
 import { Image } from '~/client/components/ui/Img';
@@ -68,7 +69,7 @@ export default function MentoratPage() {
 								className="height--full"
 								titre="Vous voulez devenir mentor ?"
 								footer={
-									<Link href="/je-deviens-mentor" className="fr-btn fr-btn--icon-right fr-icon-arrow-right-line">
+									<Link href={Routes.JE_DEVIENS_MENTOR} className="fr-btn fr-btn--icon-right fr-icon-arrow-right-line">
 										Devenir mentor
 									</Link>
 								}>

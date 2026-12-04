@@ -1,4 +1,5 @@
 import React from 'react';
+import { Routes } from '~/shared/routes';
 import { HtmlHeadingTag } from "~/client/components/props";
 import { Image } from "~/client/components/ui/Img";
 import { Link } from "~/client/components/ui/Link/Link";
@@ -92,7 +93,7 @@ function CTAsLgDevice({estLive}: HeroApplicationMobileProps) {
 		return (
 			<Link
 				className="fr-btn fr-btn--secondary fr-hidden fr-unhidden-lg"
-				href="/application-mobile">
+				href={Routes.APPLICATION_MOBILE}>
 				Découvrir l’application
 			</Link>
 		)
@@ -113,7 +114,7 @@ function CTAsMdDevices({estLive}: HeroApplicationMobileProps) {
 				<li>
 					<Link
 						className="fr-btn fr-btn--secondary"
-						href="/application-mobile">
+						href={Routes.APPLICATION_MOBILE}>
 						Découvrir l’application
 					</Link>
 				</li>
@@ -123,7 +124,7 @@ function CTAsMdDevices({estLive}: HeroApplicationMobileProps) {
 		return (
 			<Link
 				className="fr-btn fr-btn--lg fr-btn--secondary fr-mx-2w fr-my-4w justify--center width--full fr-hidden-lg"
-				href="/application-mobile">
+				href={Routes.APPLICATION_MOBILE}>
 				Découvrir l’application
 			</Link>
 		)

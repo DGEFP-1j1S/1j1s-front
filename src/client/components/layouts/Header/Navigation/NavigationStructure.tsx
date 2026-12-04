@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 
+import { Routes, RoutesAvecParams } from '~/shared/routes';
 import { LBA_CANDIDAT_URL, LBA_RECRUTEUR_URL } from '~/shared/lbaLandingUrls';
 
 export interface NavigationItemWithChildren {
@@ -20,27 +21,27 @@ const accueil = (): NavigationItem => ({ label: 'Accueil', link: '/' });
 
 const offresNav = (): NavigationItemWithChildren => ({
 	children: [
-		{ label: 'Emplois', link: '/emplois' },
+		{ label: 'Emplois', link: Routes.EMPLOIS },
 		...(process.env.NEXT_PUBLIC_STAGES_SECONDE_RECHERCHE_FEATURE === '1' && process.env.NEXT_PUBLIC_STAGES_SECONDE_URL ? [{
 			label: 'Stages d’observation',
 			link: process.env.NEXT_PUBLIC_STAGES_SECONDE_URL,
 		}] : []),
-		{ label: 'Stages d’études', link: '/stages' },
+		{ label: 'Stages d’études', link: Routes.STAGES },
 		...(process.env.NEXT_PUBLIC_STAGES_3EME_FEATURE === '1' ? [{
 			label: <span>Stages de 3<sup>e</sup> et 2<sup>de</sup></span>,
-			link: '/stages-3e-et-2de',
+			link: Routes.STAGES_3E_ET_2DE,
 		}] : []),
 		{ label: 'Contrats d’alternance', link: LBA_CANDIDAT_URL },
-		...(process.env.NEXT_PUBLIC_JOB_ETE_FEATURE === '1' ? [{ label: 'Jobs d‘été ', link: '/jobs-ete' }] : []),
-		{ label: 'Immersion professionnelle', link: '/immersion-professionnelle'},
-		{ label: 'Jobs étudiants', link: '/jobs-etudiants' },
+		...(process.env.NEXT_PUBLIC_JOB_ETE_FEATURE === '1' ? [{ label: 'Jobs d‘été ', link: Routes.JOBS_ETE }] : []),
+		{ label: 'Immersion professionnelle', link: Routes.IMMERSION_PROFESSIONNELLE},
+		{ label: 'Jobs étudiants', link: Routes.JOBS_ETUDIANTS },
 		...(process.env.NEXT_PUBLIC_EMPLOIS_EUROPE_FEATURE === '1' ? [{
 			label: 'Emplois en Europe ',
-			link: '/emplois-europe',
+			link: Routes.EMPLOIS_EUROPE,
 		}] : []),
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés aux offres',
-			link: '/services-jeunes?filtre=vieProfessionnelle',
+			link: RoutesAvecParams.SERVICES_JEUNES_VIE_PROFESSIONNELLE,
 		}]: []),
 	],
 	label: 'Offres',
@@ -50,18 +51,18 @@ const orientationNav = (): NavigationItemWithChildren => ({
 	children: [
 		...(process.env.NEXT_PUBLIC_FORMATIONS_INITIALES_FEATURE === '1' ? [{
 			label: 'Formations initiales',
-			link: '/formations-initiales',
+			link: Routes.FORMATIONS_INITIALES,
 		}] : []),
 		...(process.env.NEXT_PUBLIC_FORMATION_LBA_FEATURE === '1' ? [{
 			label: 'Formations en apprentissage',
-			link: '/formations/apprentissage',
+			link: Routes.FORMATIONS_APPRENTISSAGE,
 		}] : []),
-		{ label: 'Découvrir les métiers', link: '/decouvrir-les-metiers' },
-		{ label: 'Participer à des évènements', link: '/evenements' },
+		{ label: 'Découvrir les métiers', link: Routes.DECOUVRIR_METIERS },
+		{ label: 'Participer à des évènements', link: Routes.EVENEMENTS },
 		{ label: 'Découvrir et trouver sa voie avec l’apprentissage', link: LBA_CANDIDAT_URL },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés aux formations et à l’orientation',
-			link: '/services-jeunes?filtre=orienterFormer',
+			link: RoutesAvecParams.SERVICES_JEUNES_FORMATION,
 		}]: []),
 	],
 	label: 'Formations et orientation',
@@ -69,14 +70,14 @@ const orientationNav = (): NavigationItemWithChildren => ({
 
 const accompagnementNav = (): NavigationItemWithChildren => ({
 	children: [
-		{ label: 'Contrat Engagement Jeune', link: '/contrat-engagement-jeune' },
-		{ label: 'Echanger avec un mentor', link: '/mentorat' },
-		{ label: 'Trouver une structure d’accompagnement', link: '/accompagnement' },
-		{ label: 'Entreprendre : financements, aides et accompagnement', link: '/entreprendre' },
-		{ label: 'Expérience en Europe', link: '/experience-europe' },
+		{ label: 'Contrat Engagement Jeune', link: Routes.CONTRAT_ENGAGEMENT_JEUNE },
+		{ label: 'Echanger avec un mentor', link: Routes.MENTORAT },
+		{ label: 'Trouver une structure d’accompagnement', link: Routes.ACCOMPAGNEMENT },
+		{ label: 'Entreprendre : financements, aides et accompagnement', link: Routes.ENTREPRENDRE },
+		{ label: 'Expérience en Europe', link: Routes.EXPERIENCE_EUROPE },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés à l’accompagnement',
-			link: '/services-jeunes?filtre=accompagnement',
+			link: RoutesAvecParams.SERVICES_JEUNES_ACCOMPAGNEMENT,
 		}]: []),
 		...(process.env.NEXT_PUBLIC_MY_JOB_GLASSES_FEATURE === '1' ? [{ label: 'Échanger avec des professionnels', link: '/myjobglasses' }]: []),
 	],
@@ -85,11 +86,11 @@ const accompagnementNav = (): NavigationItemWithChildren => ({
 
 const engagementNav = (): NavigationItemWithChildren => ({
 	children: [
-		{ label: 'Bénévolat', link: '/benevolat' },
-		{ label: 'Service civique', link: '/service-civique' },
+		{ label: 'Bénévolat', link: Routes.BENEVOLAT },
+		{ label: 'Service civique', link: Routes.SERVICE_CIVIQUE },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés à l’engagement civique',
-			link: '/services-jeunes?filtre=engagement',
+			link: RoutesAvecParams.SERVICES_JEUNES_ENGAGEMENT,
 		}]: []),
 	],
 	label: 'Engagement',
@@ -97,15 +98,15 @@ const engagementNav = (): NavigationItemWithChildren => ({
 
 const employeurNav = (): NavigationItemWithChildren => ({
 	children: [
-		{ label: "Rejoindre la mobilisation", link: "/les-entreprises-s-engagent" },
-		{ label: "Je recrute", link: "/je-recrute" },
-		{ label: "Je deviens mentor", link: "/je-deviens-mentor" },
-		{ label: "Je propose des immersions", link: "/immersions" },
-		{ label: "Je forme les jeunes grâce à l‘emploi", link: "/je-recrute-afpr-poei" },
+		{ label: "Rejoindre la mobilisation", link: Routes.ENTREPRISES_SENGAGENT },
+		{ label: "Je recrute", link: Routes.JE_RECRUTE },
+		{ label: "Je deviens mentor", link: Routes.JE_DEVIENS_MENTOR },
+		{ label: "Je propose des immersions", link: Routes.IMMERSIONS },
+		{ label: "Je forme les jeunes grâce à l‘emploi", link: Routes.JE_RECRUTE_AFPR_POEI },
 		{ label: "Je recrute un apprenti", link: LBA_RECRUTEUR_URL },
-		{ label: "Découvrir les mesures employeurs", link: "/mesures-employeurs" },
-		{ label: "Accéder à mon espace", link: "/mon-espace" },
-		{ label: "FAQ", link: "/faq" },
+		{ label: "Découvrir les mesures employeurs", link: Routes.MESURES_EMPLOYEURS },
+		{ label: "Accéder à mon espace", link: Routes.MON_ESPACE },
+		{ label: "FAQ", link: Routes.FAQ },
 	],
 	label: "Je suis employeur",
 	legend: "Découvrez des services faits pour vous !",
@@ -113,12 +114,12 @@ const employeurNav = (): NavigationItemWithChildren => ({
 
 const logementsNav = (): NavigationItemWithChildren => ({
 	children: [
-		{ label: 'Annonces', link: '/logements/annonces' },
-		{ label: 'Aides financières au logement', link: '/logements/aides-logement' },
-		{ label: 'Découvrir tous nos conseils', link: '/logements/conseils' },
+		{ label: 'Annonces', link: Routes.LOGEMENT.ANNONCES },
+		{ label: 'Aides financières au logement', link: Routes.LOGEMENT.AIDES_LOGEMENT },
+		{ label: 'Découvrir tous nos conseils', link: Routes.LOGEMENT.CONSEILS },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés au logement',
-			link: '/services-jeunes?filtre=logement',
+			link: RoutesAvecParams.SERVICES_JEUNES_LOGEMENT,
 		}]: []),
 	],
 	label: 'Logement',
@@ -126,18 +127,18 @@ const logementsNav = (): NavigationItemWithChildren => ({
 
 const aidesEtOutilsNav = (): NavigationItemWithChildren => ({
 	children: [
-		{ label: 'Application mobile', link: '/application-mobile' },
-		{ label: 'Simulateur d’aides financières', link: '/mes-aides' },
+		{ label: 'Application mobile', link: Routes.APPLICATION_MOBILE },
+		{ label: 'Simulateur d’aides financières', link: Routes.MES_AIDES },
 		...(process.env.NEXT_PUBLIC_1JEUNE1PERMIS_FEATURE === '1' ? [{
 			label: 'Aides au permis de conduire',
-			link: '/1jeune1permis',
+			link: Routes.UN_JEUNE_UN_PERMIS,
 		}] : []),
-		{ label: 'Créer son CV personnalisé', link: '/creer-mon-cv' },
+		{ label: 'Créer son CV personnalisé', link: Routes.CREER_MON_CV },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés aux aides financières',
-			link: '/services-jeunes?filtre=aidesFinancieres',
+			link: RoutesAvecParams.SERVICES_JEUNES_AIDES_FINANCIERES,
 		}]: []),
-		{ label: "FAQ", link: "/faq" },
+		{ label: "FAQ", link: Routes.FAQ },
 	],
 	label: 'Aides et outils',
 });
