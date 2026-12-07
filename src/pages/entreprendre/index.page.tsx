@@ -1,4 +1,4 @@
-import React from 'react';
+import classNames from 'classnames';
 
 import {
 	EntreprendreOutilADisposition,
@@ -31,22 +31,26 @@ export default function Entreprendre() {
 				</BannerWithIllustration>
 				<section className="fr-container fr-py-5w">
 					<ol className="fr-grid-row list-style-none fr-pl-0" aria-label="stades projet de création">
-						{phasesProjet.map(({ titre, description }, index) => (
-							<React.Fragment key={titre}>
-								{index > 0 && (
-									<>
-										<li className="fr-col-12 fr-hidden-md flex justify--center fr-py-1w fr-icon-arrow-down-line fr-icon--lg" aria-hidden="true" />
-										<li className="fr-hidden fr-unhidden-md align-items--center fr-px-2w fr-icon-arrow-right-line fr-icon--lg" aria-hidden="true" />
-									</>
-								)}
-								<li className="fr-col-12 fr-col-md">
-									<div className="background--blue-light fr-p-3w height--full">
-										<p className="fr-text--lg fr-text--bold fr-mb-1w">{titre}</p>
-										<p className="fr-text--sm fr-mb-0">{description}</p>
+						{phasesProjet.map(({ titre, description }, index) => {
+							const estPremiere = index === 0;
+							const estDerniere = index === phasesProjet.length - 1;
+							return (
+								<li key={titre} className={classNames('fr-col-12 fr-col-md', { 'fr-pr-md-4w': estPremiere, 'fr-pr-md-6w': !estPremiere && !estDerniere })}>
+									<div className="fr-grid-row height--full">
+										{!estPremiere && (
+											<>
+												<div className="fr-col-12 fr-hidden-md flex justify--center fr-py-1w fr-icon-arrow-down-line fr-icon--lg" aria-hidden="true" />
+												<div className="fr-col-auto fr-col--middle fr-hidden fr-unhidden-md fr-ml-n4w fr-icon-arrow-right-line fr-icon--lg" aria-hidden="true" />
+											</>
+										)}
+										<div className={classNames('fr-col-12 fr-col-md background--blue-light fr-p-3w', estPremiere ? 'fr-mr-md-2w' : 'fr-ml-md-2w')}>
+											<p className="fr-text--lg fr-text--bold fr-mb-1w">{titre}</p>
+											<p className="fr-text--sm fr-mb-0">{description}</p>
+										</div>
 									</div>
 								</li>
-							</React.Fragment>
-						))}
+							);
+						})}
 					</ol>
 				</section>
 				<section className="background--blue-light fr-py-5w">
