@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.370.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.369.0...v3.370.0) (2026-12-07)
+
+
+### Features
+
+* formulaire cej cas 2 ([#3841](https://github.com/DGEFP-1j1S/1j1s-front/issues/3841)) ([1595dcb](https://github.com/DGEFP-1j1S/1j1s-front/commit/1595dcbeb1d4d04771226da076469ac0b70e9966))
+
+
+### Bug Fixes
+
+* **a11y:** retours audit décembre partie 1 ([#3844](https://github.com/DGEFP-1j1S/1j1s-front/issues/3844)) ([615fe76](https://github.com/DGEFP-1j1S/1j1s-front/commit/615fe76e05d5f2aa505f577d126ecab81e55d7e0))
+* affichage exposants dans nav ([#3839](https://github.com/DGEFP-1j1S/1j1s-front/issues/3839)) ([3da8cc1](https://github.com/DGEFP-1j1S/1j1s-front/commit/3da8cc1651d371c23da1ffcd5515c2b2ede50d8e))
+* fix taille boutons partie employeur ([#3838](https://github.com/DGEFP-1j1S/1j1s-front/issues/3838)) ([957c534](https://github.com/DGEFP-1j1S/1j1s-front/commit/957c534be1fdf201adf53be099e2c86ed126ce5d))
+* Montant CEJ ([#3830](https://github.com/DGEFP-1j1S/1j1s-front/issues/3830)) ([baf2b46](https://github.com/DGEFP-1j1S/1j1s-front/commit/baf2b46bd34e286c2da25cc4cb5e8708f9cb4baf))
+* Montant CEJ manquant ([#3837](https://github.com/DGEFP-1j1S/1j1s-front/issues/3837)) ([2f2c2d5](https://github.com/DGEFP-1j1S/1j1s-front/commit/2f2c2d5548ec8c46fd13b35d9800d29d4ccf2342))
+
 ## [3.369.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.368.0...v3.369.0) (2026-12-01)
 
 
