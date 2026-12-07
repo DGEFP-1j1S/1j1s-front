@@ -20,14 +20,12 @@ export function BandeauAccueilApplicationMobile({ estLive, titre = "La nouvelle 
 				<div className="fr-col-lg-7 fr-col-12 fr-py-md-6w fr-py-3w fr-pl-md-8w fr-pr-md-0 fr-px-4w">
 					{React.createElement(titreAs, { className: "fr-h1" }, titre)}
 					{ !estLive &&
-						<div className="fr-hidden fr-unhidden-lg">
-							<div className="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom fr-mb-5v">
-								<div className="fr-col-auto">
-									<p className="background--purple-glycine fr-text--bold text--uppercase fr-mb-0 fr-p-1w color--inherit">Bientôt disponible</p>
-								</div>
-								<div className="fr-col-auto">
-									<p className="fr-text--bold fr-mb-0">Sur App Store et Google Play</p>
-								</div>
+						<div className="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom fr-mb-5v">
+							<div className="fr-col-auto">
+								<p className="background--purple-glycine fr-text--bold text--uppercase fr-mb-0 fr-p-1w color--inherit">Bientôt disponible</p>
+							</div>
+							<div className="fr-col-auto">
+								<p className="fr-text--bold fr-mb-0">Sur App Store et Google Play</p>
 							</div>
 						</div>
 					}
