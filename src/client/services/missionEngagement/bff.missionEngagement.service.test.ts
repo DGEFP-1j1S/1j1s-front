@@ -2,7 +2,7 @@ import { aCommuneQuery } from '~/client/hooks/useCommuneQuery';
 import { MissionEngagementQueryParams } from '~/client/hooks/useMissionEngagementQuery';
 import { anHttpClientService } from '~/client/services/httpClientService.fixture';
 import { BffMissionEngagementService } from '~/client/services/missionEngagement/bff.missionEngagement.service';
-import { aRésultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
+import { aResultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
 import { createSuccess } from '~/server/errors/either';
 
 describe('MissionEngagementService', () => {
@@ -11,7 +11,7 @@ describe('MissionEngagementService', () => {
 			it('appelle services-civique avec le filtre', async () => {
 				const httpClientService = anHttpClientService();
 				const missionEngagementService = new BffMissionEngagementService(httpClientService);
-				const catégorie = 'service-civique';
+				const categorie = 'service-civique';
 				const missionEngagementQuery: MissionEngagementQueryParams = {
 					distanceCommune: '10',
 					domain: 'sante',
@@ -20,11 +20,11 @@ describe('MissionEngagementService', () => {
 					...aCommuneQuery({}),
 				};
 
-				vi.spyOn(httpClientService, 'get').mockResolvedValue(createSuccess(aRésultatRechercheMission()));
+				vi.spyOn(httpClientService, 'get').mockResolvedValue(createSuccess(aResultatRechercheMission()));
 
-				const result = await missionEngagementService.rechercherMission(missionEngagementQuery, catégorie);
+				const result = await missionEngagementService.rechercherMission(missionEngagementQuery, categorie);
 
-				expect(result).toEqual(createSuccess(aRésultatRechercheMission()));
+				expect(result).toEqual(createSuccess(aResultatRechercheMission()));
 				expect(httpClientService.get).toHaveBeenCalledWith('services-civique?distanceCommune=10&domain=sante&ouvertsAuxMineurs=true&page=2&codeCommune=75056&codePostal=75006&latitudeCommune=48.859&longitudeCommune=2.347&ville=Paris');
 			});
 		});
@@ -42,11 +42,11 @@ describe('MissionEngagementService', () => {
 					...aCommuneQuery(),
 				};
 
-				vi.spyOn(httpClientService, 'get').mockResolvedValue(createSuccess(aRésultatRechercheMission()));
+				vi.spyOn(httpClientService, 'get').mockResolvedValue(createSuccess(aResultatRechercheMission()));
 
 				const result = await missionEngagementService.rechercherMission(missionEngagementQuery, catégorie);
 
-				expect(result).toEqual(createSuccess(aRésultatRechercheMission()));
+				expect(result).toEqual(createSuccess(aResultatRechercheMission()));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('benevolats?'));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('distanceCommune=10'));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('domain=sante'));

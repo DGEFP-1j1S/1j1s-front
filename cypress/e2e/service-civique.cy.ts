@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 /// <reference types="@testing-library/cypress" />
 
-import { aRésultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
+import { aResultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
 import { aCommune } from '~/server/localisations/domain/localisationAvecCoordonnees.fixture';
 
 context('Parcours service civique', () => {
@@ -35,7 +35,7 @@ context('Parcours service civique', () => {
 
       cy.get('li[role="option"]').first().click()
 
-			cy.intercept('GET', '/api/services-civique*', JSON.stringify(aRésultatRechercheMission()))
+			cy.intercept('GET', '/api/services-civique*', JSON.stringify(aResultatRechercheMission()))
 				.as('recherche-services-civique');
 
 			cy.findByRole('button', { name: /Rechercher/i }).click();
@@ -54,21 +54,21 @@ context('Parcours service civique', () => {
 			cy.visit('/service-civique?domain=culture-loisirs&codeCommune=75056&latitudeCommune=48.859&longitudeCommune=2.347&distanceCommune=10&page=1');
 		});
 		it('navigue vers le détail de l‘offre', () => {
-			cy.intercept('GET', '/api/services-civique*', JSON.stringify(aRésultatRechercheMission()))
+			cy.intercept('GET', '/api/services-civique*', JSON.stringify(aResultatRechercheMission()))
 				.as('recherche-services-civique');
 
 			cy.findByRole('button', { name: /Rechercher/i }).click();
 			cy.wait('@recherche-services-civique');
 
-			const id = aRésultatRechercheMission().résultats[0].id;
+			const id = aResultatRechercheMission().résultats[0].id;
 
 			cy.intercept('GET',
 				`/_next/data/*/service-civique/${id}.json?id=${id}`,
-				JSON.stringify({ pageProps: { missionEngagement: aRésultatRechercheMission().résultats[0] } }))
+				JSON.stringify({ pageProps: { missionEngagement: aResultatRechercheMission().résultats[0] } }))
 				.as('get-services-civique');
 
 			cy.findByRole('list', { name: /Offre pour le service civique/i }).children().first()
-				.within(() => cy.findByRole('link', { name: aRésultatRechercheMission().résultats[0].titre }).click());
+				.within(() => cy.findByRole('link', { name: aResultatRechercheMission().résultats[0].titre }).click());
 			cy.wait('@get-services-civique');
 
 			cy.findByRole('heading', { level: 1 })

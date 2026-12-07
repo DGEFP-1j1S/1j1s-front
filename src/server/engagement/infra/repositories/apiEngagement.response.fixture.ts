@@ -1,9 +1,9 @@
 import { AxiosError } from 'axios';
 
-import { RésultatsMissionEngagementResponse } from '~/server/engagement/infra/repositories/apiEngagement.response';
+import { ResultatsMissionEngagementResponse } from '~/server/engagement/infra/repositories/apiEngagement.response';
 import { anAxiosResponse } from '~/server/services/http/publicHttpClient.service.fixture';
 
-export function anAmbassadeurDuDonDeVêtementMissionResponse(): RésultatsMissionEngagementResponse {
+export function anAmbassadeurDuDonDeVêtementMissionResponse(): ResultatsMissionEngagementResponse {
 	return {
 		data: {
 			_id: '6278e8ced7dda60703c3ca40',

@@ -1,14 +1,14 @@
 import {
 	Mission,
-	RésultatsRechercheMission,
+	ResultatsRechercheMission,
 } from '~/server/engagement/domain/engagement';
 import {
 	MissionEngagementResponse,
-	RésultatsMissionEngagementResponse,
-	RésultatsRechercheMissionEngagementResponse,
+	ResultatsMissionEngagementResponse,
+	ResultatsRechercheMissionEngagementResponse,
 } from '~/server/engagement/infra/repositories/apiEngagement.response';
 
-export function mapRésultatsRechercheMission(response: RésultatsRechercheMissionEngagementResponse): RésultatsRechercheMission {
+export function mapResultatsRechercheMission(response: ResultatsRechercheMissionEngagementResponse): ResultatsRechercheMission {
 	return {
 		nombreRésultats: response.total,
 		résultats: mapMissionList(response.hits),
@@ -36,7 +36,7 @@ function mapDateDébutContratEtiquette(débutContrat: string | undefined): strin
 	return `Dès le ${date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
 }
 
-export function mapMission(mission: RésultatsMissionEngagementResponse): Mission {
+export function mapMission(mission: ResultatsMissionEngagementResponse): Mission {
 	const { data } = mission;
 	const accessibleAuxJeunes = data.openToMinors === estAccessibleAuxMineurs ? accessibleAuxMineurs : undefined;
 	const city = data.city || '';

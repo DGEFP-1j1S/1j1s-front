@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-import { Routes, RoutesAvecParams } from '~/shared/routes';
+import { Routes, RoutesParams } from '~/shared/routes';
 import { LBA_CANDIDAT_URL, LBA_RECRUTEUR_URL } from '~/shared/lbaLandingUrls';
 
 export interface NavigationItemWithChildren {
@@ -41,7 +41,7 @@ const offresNav = (): NavigationItemWithChildren => ({
 		}] : []),
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés aux offres',
-			link: RoutesAvecParams.SERVICES_JEUNES_VIE_PROFESSIONNELLE,
+			link: Routes.SERVICES_JEUNES + RoutesParams.VIE_PROFESSIONNELLE,
 		}]: []),
 	],
 	label: 'Offres',
@@ -62,7 +62,7 @@ const orientationNav = (): NavigationItemWithChildren => ({
 		{ label: 'Découvrir et trouver sa voie avec l’apprentissage', link: LBA_CANDIDAT_URL },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés aux formations et à l’orientation',
-			link: RoutesAvecParams.SERVICES_JEUNES_FORMATION,
+			link: Routes.SERVICES_JEUNES + RoutesParams.FORMATION,
 		}]: []),
 	],
 	label: 'Formations et orientation',
@@ -77,7 +77,7 @@ const accompagnementNav = (): NavigationItemWithChildren => ({
 		{ label: 'Expérience en Europe', link: Routes.EXPERIENCE_EUROPE },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés à l’accompagnement',
-			link: RoutesAvecParams.SERVICES_JEUNES_ACCOMPAGNEMENT,
+			link: Routes.SERVICES_JEUNES + RoutesParams.ACCOMPAGNEMENT,
 		}]: []),
 		...(process.env.NEXT_PUBLIC_MY_JOB_GLASSES_FEATURE === '1' ? [{ label: 'Échanger avec des professionnels', link: '/myjobglasses' }]: []),
 	],
@@ -90,7 +90,7 @@ const engagementNav = (): NavigationItemWithChildren => ({
 		{ label: 'Service civique', link: Routes.SERVICE_CIVIQUE },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés à l’engagement civique',
-			link: RoutesAvecParams.SERVICES_JEUNES_ENGAGEMENT,
+			link: Routes.SERVICES_JEUNES + RoutesParams.ENGAGEMENT,
 		}]: []),
 	],
 	label: 'Engagement',
@@ -119,7 +119,7 @@ const logementsNav = (): NavigationItemWithChildren => ({
 		{ label: 'Découvrir tous nos conseils', link: Routes.LOGEMENT.CONSEILS },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés au logement',
-			link: RoutesAvecParams.SERVICES_JEUNES_LOGEMENT,
+			link: Routes.SERVICES_JEUNES + RoutesParams.LOGEMENT,
 		}]: []),
 	],
 	label: 'Logement',
@@ -136,7 +136,7 @@ const aidesEtOutilsNav = (): NavigationItemWithChildren => ({
 		{ label: 'Créer son CV personnalisé', link: Routes.CREER_MON_CV },
 		...(process.env.NEXT_PUBLIC_OLD_ESPACE_JEUNE_FEATURE === '0' ? [{
 			label: 'Découvrir les services jeunes liés aux aides financières',
-			link: RoutesAvecParams.SERVICES_JEUNES_AIDES_FINANCIERES,
+			link: Routes.SERVICES_JEUNES + RoutesParams.AIDES_FINANCIERES,
 		}]: []),
 		{ label: "FAQ", link: Routes.FAQ },
 	],

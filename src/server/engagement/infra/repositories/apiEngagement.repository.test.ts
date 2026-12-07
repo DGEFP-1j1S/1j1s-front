@@ -1,7 +1,7 @@
-import { Mission, MissionEngagementRechercheBenevolat, MissionEngagementRechercheServiceCivique, RésultatsRechercheMission } from '~/server/engagement/domain/engagement';
+import { Mission, MissionEngagementRechercheBenevolat, MissionEngagementRechercheServiceCivique, ResultatsRechercheMission } from '~/server/engagement/domain/engagement';
 import {
 	anAmbassadeurDuDonDeVêtementMission,
-	aRésultatRechercheMission,
+	aResultatRechercheMission,
 } from '~/server/engagement/domain/missionEngagement.fixture';
 import { ApiEngagementRepository } from '~/server/engagement/infra/repositories/apiEngagement.repository';
 import {
@@ -48,8 +48,8 @@ describe('ApiEngagementRepository', () => {
 					page: 1,
 				};
 
-				const { result } = await apiEngagementRepository.searchMissionServiceCivique(rechercheServiceCivique) as Success<RésultatsRechercheMission>;
-				expect(result).toEqual(aRésultatRechercheMission());
+				const { result } = await apiEngagementRepository.searchMissionServiceCivique(rechercheServiceCivique) as Success<ResultatsRechercheMission>;
+				expect(result).toEqual(aResultatRechercheMission());
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringMatching(/^mission\/search/));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('domain=sante'));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('from=0'));
@@ -107,8 +107,8 @@ describe('ApiEngagementRepository', () => {
 					page: 1,
 				};
 
-				const { result } = await apiEngagementRepository.searchMissionBénévolat(rechercheBénévolat) as Success<RésultatsRechercheMission>;
-				expect(result).toEqual(aRésultatRechercheMission());
+				const { result } = await apiEngagementRepository.searchMissionBenevolat(rechercheBénévolat) as Success<ResultatsRechercheMission>;
+				expect(result).toEqual(aResultatRechercheMission());
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringMatching(/^mission\/search/));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('domain=sante'));
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringContaining('from=0'));
@@ -138,7 +138,7 @@ describe('ApiEngagementRepository', () => {
 					page: 1,
 				};
 
-				const { errorType } = await apiEngagementRepository.searchMissionBénévolat(rechercheBénévolat) as Failure;
+				const { errorType } = await apiEngagementRepository.searchMissionBenevolat(rechercheBénévolat) as Failure;
 
 				expect(httpClientService.get).toHaveBeenCalledWith(expect.stringMatching(/^mission\/search/));
 				expect(errorManagementService.handleFailureError).toHaveBeenCalledWith(httpError, aLogInformation({

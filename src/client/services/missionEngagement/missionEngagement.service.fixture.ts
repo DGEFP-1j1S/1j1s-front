@@ -1,13 +1,13 @@
 import { MissionEngagementService } from '~/client/services/missionEngagement/missionEngagement.service';
 import {
 	anAmbassadeurDuDonDeVêtementMission,
-	aRésultatRechercheMission,
+	aResultatRechercheMission,
 } from '~/server/engagement/domain/missionEngagement.fixture';
 import { createSuccess } from '~/server/errors/either';
 
 export function aMissionEngagementService(): MissionEngagementService {
 	return {
-		rechercherMission: vi.fn().mockResolvedValue(createSuccess(aRésultatRechercheMission())),
+		rechercherMission: vi.fn().mockResolvedValue(createSuccess(aResultatRechercheMission())),
 	};
 }
 
