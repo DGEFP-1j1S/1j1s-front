@@ -1,5 +1,7 @@
 import React, { FormEvent } from 'react';
 
+import { validerEmail, validerTelephone } from '~/client/utils/validation.util';
+import { Routes } from '~/shared/routes';
 import { Button } from "~/client/dsfr";
 import { Champ } from '~/client/components/ui/Form/Champ/Champ';
 import { ComboboxCommune } from '~/client/components/ui/Form/Combobox/ComboboxCommune/ComboboxCommune';
@@ -26,27 +28,11 @@ interface FormulaireDemandeDeContactAccompagnementProps {
 	onFailure: () => void;
 }
 
-const MESSAGE_ERREUR_EMAIL = "Veuillez saisir une adresse e-mail valide, au format bernard@email.fr";
-
-function validerEmail(value: string | number | readonly string[] | undefined): string {
-	const email = String(value ?? "").trim();
-	if (email === "" || new RegExp(emailRegex).test(email)) return "";
-	return MESSAGE_ERREUR_EMAIL;
-}
-
-const MESSAGE_ERREUR_TELEPHONE = "Veuillez saisir un numéro de téléphone valide, au format 0606060606";
-
-function validerTelephone(value: string | number | readonly string[] | undefined): string {
-	const telephone = String(value ?? "").trim();
-	if (telephone === "" || new RegExp(telFrRegex).test(telephone)) return "";
-	return MESSAGE_ERREUR_TELEPHONE;
-}
-
 export function FormulaireDemandeDeContactAccompagnement({
 																													 contactEtablissementAccompagnement,
 																													 onSuccess,
 																													 onFailure,
-																												 }: FormulaireDemandeDeContactAccompagnementProps) {
+																											 }: FormulaireDemandeDeContactAccompagnementProps) {
 	const etablissementAccompagnementService = useDependency<EtablissementAccompagnementService>('établissementAccompagnementService');
 
 	async function envoyerFormulaire(event: FormEvent<HTMLFormElement>) {
@@ -163,8 +149,8 @@ export function FormulaireDemandeDeContactAccompagnement({
 
 			<p className="background--blue-light fr-p-2w">
 				Vous êtes informé que vos données à caractère personnel sont collectées et traitées par la DGEFP pour répondre
-				à votre demande. Pour en savoir plus vous pouvez consulter la <Link href="/confidentialite">politique de
-				confidentialité</Link> et les <Link href="/cgu">CGU</Link> de la DGEFP. En cliquant sur “Envoyer mes
+				à votre demande. Pour en savoir plus vous pouvez consulter la <Link href={Routes.CONFIDENTIALITE}>politique de
+				confidentialité</Link> et les <Link href={Routes.CGU}>CGU</Link> de la DGEFP. En cliquant sur “Envoyer mes
 				informations“ vos données seront transmises à la mission locale de la zone géographique dans laquelle vous
 				résidez pour que celle-ci prenne contact avec vous.
 			</p>

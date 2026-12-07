@@ -13,7 +13,7 @@ import {
 } from '~/client/components/features/CampagneApprentissage/RaisonsDeChoisirApprentissage/RaisonsDeChoisirApprentissage';
 import { HeroWithIllustration } from '~/client/components/ui/Hero/Hero';
 import { Link } from '~/client/components/ui/Link/Link';
-
+import { Routes } from '~/shared/routes';
 
 export function CampagneApprentissageEntreprises() {
 	const raisons: Raisons[] = [
@@ -79,7 +79,7 @@ export function CampagneApprentissageEntreprises() {
 					<h1>Avec l’apprentissage, recrutez la future pépite de votre entreprise&nbsp;!</h1>
 					<p>Des milliers de jeunes motivés, avec des compétences à revendre, n’attendent que
 							vous pour démarrer leur contrat d’apprentissage.</p>
-					<Link href={'/apprentissage/deposer-offre'} appearance={'asPrimaryButton'} className={styles.cta}>
+					<Link href={Routes.APPRENTISSAGE_DEPOSER_OFFRE} appearance={'asPrimaryButton'} className={styles.cta}>
 							Déposer mon offre d’apprentissage
 						<Link.Icon />
 					</Link>

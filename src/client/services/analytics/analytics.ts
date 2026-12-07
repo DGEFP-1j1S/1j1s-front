@@ -99,6 +99,8 @@ type PageLabel =
 	| 'contenu_statique'
 	| 'contrat_engagement_jeune'
 	| 'contrat_engagement_jeune_accompagne_par_ft'
+	| 'contrat_engagement_jeune_accompagne_par_ml'
+	| 'contrat_engagement_jeune_accompagne_par_ml_confirmation'
 	| 'cv'
 	| 'deposer_offre_emploi_confirmation'
 	| 'deposer_offre_apprentissage_etape_1'

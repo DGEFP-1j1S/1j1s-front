@@ -2,7 +2,7 @@ import {
 	Mission,
 	MissionEngagementDomaine,
 	MissionEngagementRechercheServiceCivique,
-	RésultatsRechercheMission,
+	ResultatsRechercheMission,
 } from './engagement';
 
 export function aRechercheServiceCivique(override?: Partial<MissionEngagementRechercheServiceCivique>): MissionEngagementRechercheServiceCivique {
@@ -64,7 +64,7 @@ export function aMissionEngagementDomainList(): MissionEngagementDomaine[] {
 	];
 }
 
-export function aRésultatRechercheMission(override?: Partial<RésultatsRechercheMission>): RésultatsRechercheMission {
+export function aResultatRechercheMission(override?: Partial<ResultatsRechercheMission>): ResultatsRechercheMission {
 	return {
 		nombreRésultats: 2,
 		résultats: [

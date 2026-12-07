@@ -3,14 +3,14 @@ import {
 	MissionEngagementRechercheBenevolat,
 	MissionEngagementRechercheServiceCivique,
 	MissionId,
-	RésultatsRechercheMission,
+	ResultatsRechercheMission,
 } from '~/server/engagement/domain/engagement';
 import { EngagementRepository } from '~/server/engagement/domain/engagement.repository';
-import { buildParamètresRechercheApiEngagement } from '~/server/engagement/infra/repositories/apiEngagement.builder';
-import { mapMission, mapRésultatsRechercheMission } from '~/server/engagement/infra/repositories/apiEngagement.mapper';
+import { buildParametresRechercheApiEngagement } from '~/server/engagement/infra/repositories/apiEngagement.builder';
+import { mapMission, mapResultatsRechercheMission } from '~/server/engagement/infra/repositories/apiEngagement.mapper';
 import {
-	RésultatsMissionEngagementResponse,
-	RésultatsRechercheMissionEngagementResponse,
+	ResultatsMissionEngagementResponse,
+	ResultatsRechercheMissionEngagementResponse,
 } from '~/server/engagement/infra/repositories/apiEngagement.response';
 import { createFailure, createSuccess, Either } from '~/server/errors/either';
 import { ErreurMetier } from '~/server/errors/erreurMetier.types';
@@ -33,7 +33,7 @@ export class ApiEngagementRepository implements EngagementRepository {
 			return createFailure(ErreurMetier.CONTENU_INDISPONIBLE);
 		}
 		try {
-			const response = await this.httpClientService.get<RésultatsMissionEngagementResponse>(
+			const response = await this.httpClientService.get<ResultatsMissionEngagementResponse>(
 				`mission/${id}`,
 			);
 			return createSuccess(mapMission(response.data));
@@ -48,10 +48,10 @@ export class ApiEngagementRepository implements EngagementRepository {
 
 	private async searchMissionEngagement(query: string) {
 		try {
-			const response = await this.httpClientService.get<RésultatsRechercheMissionEngagementResponse>(
+			const response = await this.httpClientService.get<ResultatsRechercheMissionEngagementResponse>(
 				`mission/search?${query}`,
 			);
-			return createSuccess(mapRésultatsRechercheMission(response.data));
+			return createSuccess(mapResultatsRechercheMission(response.data));
 		} catch (e) {
 			return this.errorManagementService.handleFailureError(e, {
 				apiSource: 'API Engagement',
@@ -61,13 +61,13 @@ export class ApiEngagementRepository implements EngagementRepository {
 		}
 	}
 
-	async searchMissionServiceCivique(missionEngagementFiltre: MissionEngagementRechercheServiceCivique): Promise<Either<RésultatsRechercheMission>> {
-		const paramètresRecherche = buildParamètresRechercheApiEngagement(missionEngagementFiltre, SERVICE_CIVIQUE_PUBLISHER_ID);
-		return this.searchMissionEngagement(paramètresRecherche);
+	async searchMissionServiceCivique(missionEngagementFiltre: MissionEngagementRechercheServiceCivique): Promise<Either<ResultatsRechercheMission>> {
+		const parametresRecherche = buildParametresRechercheApiEngagement(missionEngagementFiltre, SERVICE_CIVIQUE_PUBLISHER_ID);
+		return this.searchMissionEngagement(parametresRecherche);
 	}
 
-	async searchMissionBénévolat(missionEngagementFiltre: MissionEngagementRechercheBenevolat): Promise<Either<RésultatsRechercheMission>> {
-		const paramètresRecherche = buildParamètresRechercheApiEngagement(missionEngagementFiltre, JE_VEUX_AIDER_PUBLISHER_ID);
-		return this.searchMissionEngagement(paramètresRecherche);
+	async searchMissionBenevolat(missionEngagementFiltre: MissionEngagementRechercheBenevolat): Promise<Either<ResultatsRechercheMission>> {
+		const parametresRecherche = buildParametresRechercheApiEngagement(missionEngagementFiltre, JE_VEUX_AIDER_PUBLISHER_ID);
+		return this.searchMissionEngagement(parametresRecherche);
 	}
 }

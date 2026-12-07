@@ -38,9 +38,9 @@ export interface Mission {
 	logoUrl?: string
 }
 
-export const NOMBRE_RÉSULTATS_MISSION_PAR_PAGE = 15;
+export const NOMBRE_RESULTATS_MISSION_PAR_PAGE = 15;
 
-export interface RésultatsRechercheMission {
+export interface ResultatsRechercheMission {
   nombreRésultats: number
   résultats: Mission[]
 }

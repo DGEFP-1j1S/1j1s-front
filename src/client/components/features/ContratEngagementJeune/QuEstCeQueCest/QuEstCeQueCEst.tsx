@@ -13,8 +13,8 @@ const benefices = [
 		titre: "Un programme intensif",
 	},
 	{
-		description: "En fonction de mon âge, de mes ressources, de mes revenus (du niveau de revenu fiscal du foyer auquel je suis rattaché) et du respect de mes engagements",
-		titre: "Une allocation pouvant aller jusqu’à 561,68 €",
+		description: <>En fonction de mon âge, de mes ressources, de mes revenus (du niveau de revenu fiscal du foyer auquel je suis rattaché) et du respect de mes engagements. Montant indicatif au 1<sup>er</sup> avril 2026.</>,
+		titre: "Une allocation pouvant aller jusqu’à 566,17 €",
 	},
 ];
 

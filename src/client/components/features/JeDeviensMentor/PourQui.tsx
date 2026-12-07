@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { Routes } from '~/shared/routes';
 import { Banner } from "~/client/components/ui/Hero/Hero";
 import { Link } from '~/client/components/ui/Link/Link';
 
@@ -29,14 +30,14 @@ export function PourQui() {
 					déjà engagées et bénéficiez de services inédits.
 				</p>
 				<div className="fr-pb-4w">
-					<ul className="fr-btns-group fr-btns-group--inline fr-btns-group--equisized">
+					<ul className="fr-btns-group fr-btns-group--lg fr-btns-group--inline fr-btns-group--equisized">
 						<li>
 							<Link className="fr-btn fr-btn--lg fr-mr-2w"
 										href="https://www.1jeune1mentor.fr/formulaire-mentor?1jeune1solution">Devenir
 								mentor</Link>
 						</li>
 						<li>
-							<Link className="fr-btn fr-btn--lg fr-btn--secondary" href="/les-entreprises-s-engagent">Engager mon
+							<Link className="fr-btn fr-btn--lg fr-btn--secondary" href={Routes.ENTREPRISES_SENGAGENT}>Engager mon
 								entreprise</Link>
 						</li>
 					</ul>

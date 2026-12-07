@@ -10,7 +10,7 @@ const temoignages = [
 		imageSrc: "/images/CEJ/vignette-kevin.jpg",
 		nom: "Kévin, 18 ans",
 		programme: [
-			"3 mois dans sa Mission Locale avec son conseiller qui lui proposera des ateliers collectifs pour travailler sur son projet professionnel et effectuer des stages en entreprise en bénéficiant d’une allocation de 561,68 euros par mois.",
+			"3 mois dans sa Mission Locale avec son conseiller qui lui proposera des ateliers collectifs pour travailler sur son projet professionnel et effectuer des stages en entreprise en bénéficiant d’une allocation de 566,17 euros par mois.",
 			"Intéressé par le sport, il pourra ensuite faire un service civique de 8 mois dans une association qui propose des activités sportives à des jeunes en difficulté.",
 			"Pour finir, avant de se lancer sur le marché du travail, il retournera dans sa Mission Locale pendant 1 mois pour préparer des entretiens d’embauche avec son conseiller et démarcher des entreprises.",
 			"Objectif : à la fin de son programme, Kévin aura trouvé un emploi dans un domaine dans lequel il s’épanouit.",
@@ -23,7 +23,7 @@ const temoignages = [
 		nom: "Latifa, 22 ans",
 		programme: [
 			"Un parcours de 9 mois construit avec son conseiller France Travail, dont 6 mois d’accompagnement intensif avec des séances individuelles, des ateliers collectifs et des immersions en entreprise pour découvrir des métiers.",
-			"Elle bénéficiera d’une allocation de 561,68 euros par mois, car elle n’a pas de ressources financières.",
+			"Elle bénéficiera d’une allocation de 566,17 euros par mois, car elle n’a pas de ressources financières.",
 			"Après cette période et la découverte d’un métier qui l’intéresse, elle pourra se former encore pendant 3 mois en prépa apprentissage.",
 			"Objectif : elle pourra candidater à un contrat en apprentissage dans une entreprise.",
 		],

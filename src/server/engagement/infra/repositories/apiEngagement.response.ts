@@ -27,12 +27,12 @@ export interface ConsulterMissionEngagementResponse extends MissionEngagementRes
   duration?: number
 }
 
-export interface RésultatsRechercheMissionEngagementResponse {
+export interface ResultatsRechercheMissionEngagementResponse {
   total: number
   hits: Array<MissionEngagementResponse>
 }
 
-export interface RésultatsMissionEngagementResponse {
+export interface ResultatsMissionEngagementResponse {
   ok: boolean
   data: ConsulterMissionEngagementResponse
 }

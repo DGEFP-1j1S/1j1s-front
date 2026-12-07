@@ -3,10 +3,10 @@ import {
 } from '~/server/engagement/infra/repositories/apiEngagement.fixture';
 import {
 	mapFullLocalisation,
-	mapRésultatsRechercheMission,
+	mapResultatsRechercheMission,
 } from '~/server/engagement/infra/repositories/apiEngagement.mapper';
 import {
-	RésultatsRechercheMissionEngagementResponse,
+	ResultatsRechercheMissionEngagementResponse,
 } from '~/server/engagement/infra/repositories/apiEngagement.response';
 
 describe('mapEngagement', () => {
@@ -58,7 +58,7 @@ describe('mapEngagement', () => {
 	describe('mapRésultatsRechercheMission', () => {
 		it('map les résultats de recherche de mission', () => {
 			// Given
-			const resultatsRechercheApiEngagement: RésultatsRechercheMissionEngagementResponse = aResultatsRechercheMissionEngagementResponse({
+			const resultatsRechercheApiEngagement: ResultatsRechercheMissionEngagementResponse = aResultatsRechercheMissionEngagementResponse({
 				hits: [
 					{
 						_id: 'id',
@@ -93,7 +93,7 @@ describe('mapEngagement', () => {
 			});
 
 			// When
-			const result = mapRésultatsRechercheMission(resultatsRechercheApiEngagement);
+			const result = mapResultatsRechercheMission(resultatsRechercheApiEngagement);
 
 			// Then
 			expect(result).toEqual({

@@ -6,6 +6,7 @@ import { Carte, Tuile } from "~/client/dsfr";
 import useAnalytics from "~/client/hooks/useAnalytics";
 import analytics from "~/pages/je-recrute/index.analytics";
 import { LBA_RECRUTEUR_URL } from "~/shared/lbaLandingUrls";
+import { Routes } from '~/shared/routes';
 
 export default function JeRecrutePage() {
 	useAnalytics(analytics);
@@ -72,7 +73,7 @@ export default function JeRecrutePage() {
 								titre="Découvrez les mesures du plan 1jeune1solution pour vous aider à recruter plus facilement"
 								footer={
 									<div className="flex justify--center">
-										<Link href="/mesures-employeurs" className="fr-btn fr-btn--lg">
+										<Link href={Routes.MESURES_EMPLOYEURS} className="fr-btn fr-btn--lg">
 											Découvrir les mesures employeurs
 										</Link>
 									</div>
@@ -86,7 +87,7 @@ export default function JeRecrutePage() {
 								titre="Les entreprises s’engagent, une mobilisation des entreprises pour l’emploi des jeunes"
 								footer={
 									<div className="flex justify--center">
-										<Link href="/les-entreprises-s-engagent" className="fr-btn fr-btn--lg">
+										<Link href={Routes.ENTREPRISES_SENGAGENT} className="fr-btn fr-btn--lg">
 											Rejoindre la mobilisation
 										</Link>
 									</div>

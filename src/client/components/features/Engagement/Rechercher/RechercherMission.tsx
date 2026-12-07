@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
+import { Routes, RoutesAncre } from '~/shared/routes';
 import { BanniereMission } from '~/client/components/features/Engagement/Rechercher/BanniereMission';
 import {
 	FormulaireRechercheMissionEngagement,
@@ -21,7 +22,7 @@ import { formatRechercherSolutionDocumentTitle } from '~/client/utils/formatRech
 import {
 	bénévolatDomaineList,
 	Mission,
-	NOMBRE_RÉSULTATS_MISSION_PAR_PAGE,
+	NOMBRE_RESULTATS_MISSION_PAR_PAGE,
 	serviceCiviqueDomaineList,
 } from '~/server/engagement/domain/engagement';
 import { isSuccess } from '~/server/errors/either';
@@ -63,8 +64,8 @@ export function RechercherMission(props: RechercherMissionProps) {
 
 
 	function recupererLibelleDepuisValeur(optionList: Array<Option>, valeur: string): string {
-		const optionTrouvée = optionList.find((option) => option.valeur === valeur);
-		return optionTrouvée?.libellé || '';
+		const optionTrouvee = optionList.find((option) => option.valeur === valeur);
+		return optionTrouvee?.libellé || '';
 	}
 
 	const isServiceCivique = useMemo(() => {
@@ -91,7 +92,7 @@ export function RechercherMission(props: RechercherMissionProps) {
 					criteres: [domaine, missionEngagementQuery.ville],
 					intitules: INTITULES_RESULTATS[category],
 					nombreResultats: response.result.nombreRésultats,
-					pagination: { nombreResultatsParPage: NOMBRE_RÉSULTATS_MISSION_PAR_PAGE, pageCourante: missionEngagementQuery.page },
+					pagination: { nombreResultatsParPage: NOMBRE_RESULTATS_MISSION_PAR_PAGE, pageCourante: missionEngagementQuery.page },
 					titreParDefaut: TITRE_PAR_DEFAUT[category],
 				}));
 				setMissionList(response.result.résultats);
@@ -141,11 +142,11 @@ export function RechercherMission(props: RechercherMissionProps) {
 						</>
 					)}
 					nombreTotalSolutions={nombreResultats}
-					paginationOffset={NOMBRE_RÉSULTATS_MISSION_PAR_PAGE}
+					paginationOffset={NOMBRE_RESULTATS_MISSION_PAR_PAGE}
 					listeSolutionElement={<ListeMissions resultatList={missionList} isServiceCivique={isServiceCivique} />}
 					footnote={(
 						<Footnote htmlFor="partenaires-reference" id="partenaires">
-							les annonces listées ci-dessus nous sont fournies par nos partenaires (<a href="/cgu#3.-services">liste disponible dans les <abbr title="Conditions Générales d'Utilisation">CGU</abbr></a>)
+							les annonces listées ci-dessus nous sont fournies par nos partenaires (<a href={Routes.CGU + RoutesAncre.SERVICES}>liste disponible dans les <abbr title="Conditions Générales d'Utilisation">CGU</abbr></a>)
 						</Footnote>
 					)} />
 				{isServiceCivique ? (
@@ -216,4 +217,3 @@ function ListeMissions({ resultatList, isServiceCivique }: { resultatList: Missi
 		</ul>
 	);
 }
-

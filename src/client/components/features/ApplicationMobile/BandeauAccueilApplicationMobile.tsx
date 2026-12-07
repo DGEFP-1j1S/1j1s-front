@@ -1,4 +1,5 @@
 import React from 'react';
+import { Routes } from '~/shared/routes';
 import { HtmlHeadingTag } from "~/client/components/props";
 import { Image } from "~/client/components/ui/Img";
 import { Link } from "~/client/components/ui/Link/Link";
@@ -19,14 +20,12 @@ export function BandeauAccueilApplicationMobile({ estLive, titre = "La nouvelle 
 				<div className="fr-col-lg-7 fr-col-12 fr-py-md-6w fr-py-3w fr-pl-md-8w fr-pr-md-0 fr-px-4w">
 					{React.createElement(titreAs, { className: "fr-h1" }, titre)}
 					{ !estLive &&
-						<div className="fr-hidden fr-unhidden-lg">
-							<div className="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom fr-mb-5v">
-								<div className="fr-col-auto">
-									<p className="background--purple-glycine fr-text--bold text--uppercase fr-mb-0 fr-p-1w color--inherit">Bientôt disponible</p>
-								</div>
-								<div className="fr-col-auto">
-									<p className="fr-text--bold fr-mb-0">Sur App Store et Google Play</p>
-								</div>
+						<div className="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom fr-mb-5v">
+							<div className="fr-col-auto">
+								<p className="background--purple-glycine fr-text--bold text--uppercase fr-mb-0 fr-p-1w color--inherit">Bientôt disponible</p>
+							</div>
+							<div className="fr-col-auto">
+								<p className="fr-text--bold fr-mb-0">Sur App Store et Google Play</p>
 							</div>
 						</div>
 					}
@@ -92,7 +91,7 @@ function CTAsLgDevice({estLive}: HeroApplicationMobileProps) {
 		return (
 			<Link
 				className="fr-btn fr-btn--secondary fr-hidden fr-unhidden-lg"
-				href="/application-mobile">
+				href={Routes.APPLICATION_MOBILE}>
 				Découvrir l’application
 			</Link>
 		)
@@ -113,7 +112,7 @@ function CTAsMdDevices({estLive}: HeroApplicationMobileProps) {
 				<li>
 					<Link
 						className="fr-btn fr-btn--secondary"
-						href="/application-mobile">
+						href={Routes.APPLICATION_MOBILE}>
 						Découvrir l’application
 					</Link>
 				</li>
@@ -123,7 +122,7 @@ function CTAsMdDevices({estLive}: HeroApplicationMobileProps) {
 		return (
 			<Link
 				className="fr-btn fr-btn--lg fr-btn--secondary fr-mx-2w fr-my-4w justify--center width--full fr-hidden-lg"
-				href="/application-mobile">
+				href={Routes.APPLICATION_MOBILE}>
 				Découvrir l’application
 			</Link>
 		)

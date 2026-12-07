@@ -3,7 +3,7 @@ import React from 'react';
 import { BackButton } from '~/client/components/features/ButtonRetour/BackButton';
 import { Image } from '~/client/components/ui/Img';
 import { Link } from '~/client/components/ui/Link/Link';
-
+import { Routes } from '~/shared/routes';
 
 interface ErrorLayoutProps {
 	title: string
@@ -25,7 +25,7 @@ export function ErrorLayout(props: React.PropsWithChildren<ErrorLayoutProps>) {
 					<p className="fr-text--sm fr-mb-5w">{content}</p>
 					<ul className="fr-btns-group fr-btns-group--inline-md">
 						<li><BackButton aria-label="Retourner à la page précédente" label="Retourner à la page précédente"/></li>
-						<li><Link href="/" className="fr-btn fr-btn--secondary">Aller à l‘accueil</Link></li>
+						<li><Link href={Routes.ACCUEIL} className="fr-btn fr-btn--secondary">Aller à l‘accueil</Link></li>
 					</ul>
 				</div>
 				<div className="fr-col-3 fr-hidden fr-unhidden-lg">

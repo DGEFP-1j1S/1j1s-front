@@ -40,11 +40,10 @@ export default class ServerConfigurationService implements ConfigurationService 
 
 			LOGEMENT_IMAGE_URL_LIST: ServerConfigurationService.getOrThrowError('LOGEMENT_IMAGE_URL_LIST'),
 			MAILER_SERVICE_REDIRECT_TO: ServerConfigurationService.getOrDefault('MAILER_SERVICE_REDIRECT_TO', ''),
-			// NOTE : repli sur les anciens noms NEXT_PUBLIC_* le temps que les environnements soient migrés
-			MEILISEARCH_API_KEY: ServerConfigurationService.getOrThrowErrorAvecRepli('MEILISEARCH_API_KEY', 'NEXT_PUBLIC_STAGE_SEARCH_ENGINE_API_KEY'),
-			MEILISEARCH_BASE_URL: ServerConfigurationService.getOrThrowErrorAvecRepli('MEILISEARCH_BASE_URL', 'NEXT_PUBLIC_STAGE_SEARCH_ENGINE_BASE_URL'),
-			MEILISEARCH_INDEX_ANNONCE_DE_LOGEMENT: ServerConfigurationService.getOrThrowErrorAvecRepli('MEILISEARCH_INDEX_ANNONCE_DE_LOGEMENT', 'NEXT_PUBLIC_INDEX_ANNONCE_DE_LOGEMENT'),
-			MEILISEARCH_INDEX_OFFRE_DE_STAGE: ServerConfigurationService.getOrThrowErrorAvecRepli('MEILISEARCH_INDEX_OFFRE_DE_STAGE', 'NEXT_PUBLIC_INDEX_OFFRE_DE_STAGE'),
+			MEILISEARCH_API_KEY: ServerConfigurationService.getOrThrowError('MEILISEARCH_API_KEY'),
+			MEILISEARCH_BASE_URL: ServerConfigurationService.getOrThrowError('MEILISEARCH_BASE_URL'),
+			MEILISEARCH_INDEX_ANNONCE_DE_LOGEMENT: ServerConfigurationService.getOrThrowError('MEILISEARCH_INDEX_ANNONCE_DE_LOGEMENT'),
+			MEILISEARCH_INDEX_OFFRE_DE_STAGE: ServerConfigurationService.getOrThrowError('MEILISEARCH_INDEX_OFFRE_DE_STAGE'),
 			NEXT_PUBLIC_1J1S_DOMAIN: ServerConfigurationService.getOrThrowError('NEXT_PUBLIC_1J1S_DOMAIN'),
 			NEXT_PUBLIC_ALTERNANCE_LBA_FEATURE: Boolean(Number(ServerConfigurationService.getOrDefault('NEXT_PUBLIC_ALTERNANCE_LBA_FEATURE', '0'))),
 			NEXT_PUBLIC_API_ADRESSE_MINIMUM_QUERY_LENGTH: Number(ServerConfigurationService.getOrThrowError('NEXT_PUBLIC_API_ADRESSE_MINIMUM_QUERY_LENGTH')),
@@ -60,16 +59,6 @@ export default class ServerConfigurationService implements ConfigurationService 
 			TIPIMAIL_API_KEY: ServerConfigurationService.getOrThrowError('TIPIMAIL_API_KEY'),
 			TIPIMAIL_API_USER: ServerConfigurationService.getOrThrowError('TIPIMAIL_API_USER'),
 		};
-	}
-
-	private static getOrThrowErrorAvecRepli(name: string, ancienName: string): string {
-		const environmentVariable = process.env[name] || process.env[ancienName];
-		if (!environmentVariable) {
-			throw new EnvironmentVariablesException(
-				`Variable ${name} missing from environment!`,
-			);
-		}
-		return environmentVariable;
 	}
 
 	private static getOrThrowError(name: string): string {
