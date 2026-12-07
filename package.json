@@ -4,7 +4,7 @@
     "node": "22.23.4",
     "npm": "11.8.0"
   },
-  "version": "3.369.0",
+  "version": "3.370.0",
   "private": true,
   "scripts": {
     "prepare": "npm dedupe && ./setup.sh",
