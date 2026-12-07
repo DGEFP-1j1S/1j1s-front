@@ -9,7 +9,7 @@ import { aManualAnalyticsService } from '~/client/services/analytics/analytics.s
 import { aLocalisationService } from '~/client/services/localisation/localisation.service.fixture';
 import { aMissionEngagementService } from '~/client/services/missionEngagement/missionEngagement.service.fixture';
 import RechercherMissionServiceCiviquePage from '~/pages/service-civique/index.page';
-import { aRésultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
+import { aResultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
 
 describe('<RechercherMissionServiceCiviquePage />', () => {
 	it('n‘a pas de défaut d‘accessibilité', async () => {
@@ -24,7 +24,7 @@ describe('<RechercherMissionServiceCiviquePage />', () => {
 				<RechercherMissionServiceCiviquePage />);
 			</DependenciesProvider>);
 
-		await screen.findByRole('heading', { level: 3, name: aRésultatRechercheMission().résultats[0].titre });
+		await screen.findByRole('heading', { level: 3, name: aResultatRechercheMission().résultats[0].titre });
 
 		await expect(container).toBeAccessible();
 	});

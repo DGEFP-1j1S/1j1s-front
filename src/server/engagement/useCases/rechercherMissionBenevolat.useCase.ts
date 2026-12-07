@@ -1,15 +1,15 @@
 import {
 	MissionEngagementRechercheBenevolat,
-	RésultatsRechercheMission,
+	ResultatsRechercheMission,
 } from '~/server/engagement/domain/engagement';
 import { EngagementRepository } from '~/server/engagement/domain/engagement.repository';
 import { Either } from '~/server/errors/either';
 
-export class RechercherMissionBénévolatUseCase {
+export class RechercherMissionBenevolatUseCase {
 	constructor(private engagementRepository: EngagementRepository) {
 	}
 
-	async handle(rechercheBénévolat: MissionEngagementRechercheBenevolat): Promise<Either<RésultatsRechercheMission>> {
-		return this.engagementRepository.searchMissionBénévolat(rechercheBénévolat);
+	async handle(rechercheBenevolat: MissionEngagementRechercheBenevolat): Promise<Either<ResultatsRechercheMission>> {
+		return this.engagementRepository.searchMissionBenevolat(rechercheBenevolat);
 	}
 }

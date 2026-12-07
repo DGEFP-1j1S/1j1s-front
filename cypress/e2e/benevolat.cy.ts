@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 /// <reference types="@testing-library/cypress" />
 
-import { aRésultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
+import { aResultatRechercheMission } from '~/server/engagement/domain/missionEngagement.fixture';
 import { aCommune } from '~/server/localisations/domain/localisationAvecCoordonnees.fixture';
 
 describe('Parcours bénévolat', () => {
@@ -31,7 +31,7 @@ describe('Parcours bénévolat', () => {
 			cy.intercept(
 				'GET',
 				'/api/benevolats*',
-				JSON.stringify(aRésultatRechercheMission()),
+				JSON.stringify(aResultatRechercheMission()),
 			).as('recherche-api-benevolats');
 
 			cy.findByRole('button', { name: /Rechercher/i }).click();
@@ -47,12 +47,12 @@ describe('Parcours bénévolat', () => {
 			cy.visit('/benevolat?domain=culture-loisirs&codeCommune=75056&latitudeCommune=48.859&longitudeCommune=2.347&distanceCommune=10&page=1');
 		});
 		it('navigue vers le détail de l‘offre', () => {
-			const id = aRésultatRechercheMission().résultats[0].id;
+			const id = aResultatRechercheMission().résultats[0].id;
 
 			cy.intercept(
 				'GET',
 				'/api/benevolats*',
-				JSON.stringify(aRésultatRechercheMission()),
+				JSON.stringify(aResultatRechercheMission()),
 			).as('recherche-api-benevolats');
 
 			cy.findByRole('button', { name: /Rechercher/i }).click();
@@ -61,7 +61,7 @@ describe('Parcours bénévolat', () => {
 			cy.intercept(
 				'GET',
 				`/_next/data/*/benevolat/${id}.json?id=${id}`,
-				JSON.stringify({ pageProps: { missionEngagement: aRésultatRechercheMission().résultats[0] } }),
+				JSON.stringify({ pageProps: { missionEngagement: aResultatRechercheMission().résultats[0] } }),
 			).as('get-benevolat');
 
 			cy.findByRole('list', { name: /Offre pour le bénévolat/i }).children().first().click();

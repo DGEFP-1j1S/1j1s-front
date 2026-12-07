@@ -8,7 +8,7 @@ import { handleResponse } from '~/pages/api/utils/response/response.util';
 import {
 	MissionEngagementRechercheServiceCivique,
 	MissionEngagementServiceCiviqueDomaine,
-	RésultatsRechercheMission,
+	ResultatsRechercheMission,
 } from '~/server/engagement/domain/engagement';
 import { dependencies } from '~/server/start';
 
@@ -22,9 +22,9 @@ export const missionServiceCiviqueQuerySchema = Joi.object({
 	page: Joi.number().min(1).required(),
 }).options({ allowUnknown: true });
 
-export async function rechercherMissionHandler(req: NextApiRequest, res: NextApiResponse<RésultatsRechercheMission | ErrorHttpResponse>) {
-	const résultatRechercherMission = await dependencies.engagementDependencies.rechercherMissionServiceCivique.handle(missionRequestMapper(req));
-	return handleResponse(résultatRechercherMission, res);
+export async function rechercherMissionHandler(req: NextApiRequest, res: NextApiResponse<ResultatsRechercheMission | ErrorHttpResponse>) {
+	const resultatRechercherMission = await dependencies.engagementDependencies.rechercherMissionServiceCivique.handle(missionRequestMapper(req));
+	return handleResponse(resultatRechercherMission, res);
 }
 
 export default withMonitoring(withValidation({ query: missionServiceCiviqueQuerySchema }, rechercherMissionHandler));

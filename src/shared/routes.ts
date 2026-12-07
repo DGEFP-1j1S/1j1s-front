@@ -52,15 +52,15 @@ export const Routes = {
 	UN_JEUNE_UN_PERMIS: '/1jeune1permis',
 };
 
-export const RoutesAvecAncre = {
-	CGU_SERVICES: '/cgu#3.-services',
+export const RoutesAncre = {
+	SERVICES: '#3.-services',
 }
 
-export const RoutesAvecParams = {
-	SERVICES_JEUNES_ACCOMPAGNEMENT: '/services-jeunes?filtre=accompagnement',
-	SERVICES_JEUNES_AIDES_FINANCIERES: '/services-jeunes?filtre=aidesFinancieres',
-	SERVICES_JEUNES_ENGAGEMENT: '/services-jeunes?filtre=engagement',
-	SERVICES_JEUNES_FORMATION: '/services-jeunes?filtre=orienterFormer',
-	SERVICES_JEUNES_LOGEMENT: '/services-jeunes?filtre=logement',
-	SERVICES_JEUNES_VIE_PROFESSIONNELLE: '/services-jeunes?filtre=vieProfessionnelle',
+export const RoutesParams = {
+	ACCOMPAGNEMENT: '?filtre=accompagnement',
+	AIDES_FINANCIERES: '?filtre=aidesFinancieres',
+	ENGAGEMENT: '?filtre=engagement',
+	FORMATION: '?filtre=orienterFormer',
+	LOGEMENT: '?filtre=logement',
+	VIE_PROFESSIONNELLE: '?filtre=vieProfessionnelle',
 }
