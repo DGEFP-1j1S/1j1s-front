@@ -31,7 +31,6 @@ export default function EspaceJeunePage({ cartesActualites, serviceJeuneList }: 
 				titre={carte.titre}
 				lien={carte.link}
 				imageSrc={carte.bannière?.src}
-				imageAlt={carte.bannière?.alt}
 			>
 				{carte.extraitContenu}
 			</Carte>

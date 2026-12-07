@@ -55,7 +55,6 @@ function ServiceJeuneCard({ serviceJeune }: ServiceJeuneCardProps) {
 		<Carte
 			titre={titre}
 			imageSrc={banniere?.src ?? '/images/image-par-defaut-carte.webp'}
-			imageAlt={banniere?.alt ?? ''}
 			lien={link}
 			tags={[categorie.libelle]}
 		>
