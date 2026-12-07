@@ -317,7 +317,7 @@ export default function Accueil(accueilProps: AccueilPageProps) {
 					</section>
 
 					{ isAppMobileBannerVisible ?
-						<BandeauAccueilApplicationMobile estLive={isAppMobileLive}/>
+						<BandeauAccueilApplicationMobile titreAs="h2" estLive={isAppMobileLive}/>
 						:
 						<section className="background--blue-light fr-my-5v">
 							<div className="fr-grid-row fr-grid-row--no-gutters align-items--center">
