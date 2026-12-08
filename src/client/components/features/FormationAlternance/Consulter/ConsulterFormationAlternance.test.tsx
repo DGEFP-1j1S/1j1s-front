@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 
 import { ConsulterFormationAlternance } from '~/client/components/features/FormationAlternance/Consulter/ConsulterFormationAlternance';
 import { mockUseRouter } from '~/client/components/useRouter.mock';
@@ -83,5 +83,19 @@ describe('ConsulterFormationAlternance', () => {
 
 		const link = screen.queryByRole('link', { name: 'Contacter l’établissement - nouvelle fenêtre' });
 		expect(link).not.toBeInTheDocument();
+	});
+	it('affiche les lignes à puces de la description et des objectifs sous forme de listes', () => {
+		const formation = aFormation({
+			description: 'Programme :\n- Approvisionnement\n- Organisation du travail',
+			objectif: '- Façonner des pâtes\n- Réaliser des crèmes',
+		});
+
+		render(<DependenciesProvider sessionStorageService={aStorageService()}><ConsulterFormationAlternance formation={formation} /></DependenciesProvider>);
+
+		const listes = screen.getAllByRole('list').filter((liste) => within(liste).queryAllByRole('listitem').length > 0);
+		const elements = screen.getAllByRole('listitem').map((item) => item.textContent);
+		expect(screen.getByText('Programme :').tagName).toBe('P');
+		expect(listes.length).toBeGreaterThanOrEqual(2);
+		expect(elements).toEqual(expect.arrayContaining(['Approvisionnement', 'Organisation du travail', 'Façonner des pâtes', 'Réaliser des crèmes']));
 	});
 });

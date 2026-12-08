@@ -1,9 +1,9 @@
 import React from 'react';
 
+import { DescriptionStructuree } from '~/client/components/ui/DescriptionStructuree/DescriptionStructuree';
 import { Link } from '~/client/components/ui/Link/Link';
 import { TagList } from '~/client/components/ui/Tag/TagList';
 import useSanitize from '~/client/hooks/useSanitize';
-import { parseDescriptionToBlocks } from '~/client/utils/parseDescriptionToBlocks';
 import { Offre } from '~/server/offres/domain/offre';
 
 const HTML_TAG_REGEX = /<[a-z][^>]*>/i;
@@ -29,7 +29,7 @@ export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 						<h3>Description du poste</h3>
 						{descriptionContientDuHtml
 							? <div dangerouslySetInnerHTML={{__html: descriptionOffreEmploi}}/>
-							: <DescriptionOffreEmploi description={offreEmploi.description}/>
+							: <DescriptionStructuree description={offreEmploi.description}/>
 						}
 					</div>
 				)}
@@ -77,29 +77,5 @@ export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 				)}
 			</section>
 		</main>
-	);
-}
-
-function DescriptionOffreEmploi({description}: { description?: string }) {
-	return (
-		<>
-			{parseDescriptionToBlocks(description).map((block, index) => block.type === 'list'
-				? (
-					<ul key={index}>
-						{block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}
-					</ul>
-				)
-				: (
-					<p key={index}>
-						{block.lines.map((line, lineIndex) => (
-							<React.Fragment key={lineIndex}>
-								{lineIndex > 0 && <br/>}
-								{line}
-							</React.Fragment>
-						))}
-					</p>
-				),
-			)}
-		</>
 	);
 }
