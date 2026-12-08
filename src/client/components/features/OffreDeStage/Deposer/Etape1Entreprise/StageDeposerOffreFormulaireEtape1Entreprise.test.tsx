@@ -145,10 +145,10 @@ describe('<Entreprise />', () => {
 
 				// Then
 				expect(logoUrlInputText).toBeInvalid();
-				expect(screen.getByText('Veuillez saisir une URL commençant par http:// ou https://')).toBeVisible();
+				expect(screen.getByText('Veuillez saisir une URL commençant par http:// ou https:// et comportant une extension de domaine, par exemple https://www.entreprise.fr')).toBeVisible();
 			});
 
-			it('je vois le même message d’erreur quand l’URL ne commence pas par http:// ou https://', async () => {
+			it('je vois le même message d’erreur quand l’URL ne commence pas par http:// ou https:// et comportant une extension de domaine, par exemple https://www.entreprise.fr', async () => {
 				// Given
 				render(<DependenciesProvider stageDeposerOffreEtape1PersistenceService={aStageDeposerOffreEtape1PersistenceService()}><Entreprise /></DependenciesProvider>);
 
@@ -159,7 +159,7 @@ describe('<Entreprise />', () => {
 
 				// Then
 				expect(logoUrlInputText).toBeInvalid();
-				expect(screen.getByText('Veuillez saisir une URL commençant par http:// ou https://')).toBeVisible();
+				expect(screen.getByText('Veuillez saisir une URL commençant par http:// ou https:// et comportant une extension de domaine, par exemple https://www.entreprise.fr')).toBeVisible();
 			});
 		});
 
@@ -190,7 +190,7 @@ describe('<Entreprise />', () => {
 				await userEvent.tab();
 
 				expect(websiteUrlInputText).toBeInvalid();
-				expect(screen.getByText('Veuillez saisir une URL commençant par http:// ou https://')).toBeVisible();
+				expect(screen.getByText('Veuillez saisir une URL commençant par http:// ou https:// et comportant une extension de domaine, par exemple https://www.entreprise.fr')).toBeVisible();
 			});
 		});
 

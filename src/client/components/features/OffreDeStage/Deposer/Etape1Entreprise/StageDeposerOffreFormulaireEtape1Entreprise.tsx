@@ -20,7 +20,7 @@ import { emailRegex } from '~/shared/emailRegex';
 import { Callout } from "~/client/dsfr/Callout";
 
 const URL_REGEX = '(https?:\\/\\/(?:www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*))';
-const MESSAGE_ERREUR_URL = "Veuillez saisir une URL commençant par http:// ou https://";
+const MESSAGE_ERREUR_URL = "Veuillez saisir une URL commençant par http:// ou https:// et comportant une extension de domaine, par exemple https://www.entreprise.fr";
 
 function validerUrl(value: string | number | readonly string[] | undefined): string {
 	const url = String(value ?? "").trim();
