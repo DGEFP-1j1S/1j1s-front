@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.370.1](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.370.0...v3.370.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **a11y:** retours audit décembre partie 2 ([#3848](https://github.com/DGEFP-1j1S/1j1s-front/issues/3848)) ([4a5ddf8](https://github.com/DGEFP-1j1S/1j1s-front/commit/4a5ddf89ff25703d67b818ef4671757ac8a3b773))
+
 ## [3.370.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.369.0...v3.370.0) (2026-12-07)
 
 
