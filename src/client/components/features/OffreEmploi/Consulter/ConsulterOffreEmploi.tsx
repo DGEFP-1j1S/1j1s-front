@@ -3,7 +3,10 @@ import React from 'react';
 import { Link } from '~/client/components/ui/Link/Link';
 import { TagList } from '~/client/components/ui/Tag/TagList';
 import useSanitize from '~/client/hooks/useSanitize';
+import { parseDescriptionToBlocks } from '~/client/utils/parseDescriptionToBlocks';
 import { Offre } from '~/server/offres/domain/offre';
+
+const HTML_TAG_REGEX = /<[a-z][^>]*>/i;
 
 interface ConsulterOffreEmploiProps {
 	offreEmploi: Offre
@@ -11,6 +14,7 @@ interface ConsulterOffreEmploiProps {
 
 export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 	const descriptionOffreEmploi = useSanitize(offreEmploi.description);
+	const descriptionContientDuHtml = HTML_TAG_REGEX.test(offreEmploi.description ?? '');
 	const salaireOffreEmploi = useSanitize(offreEmploi.salaire);
 	return (
 		<main id="contenu" className="fr-container">
@@ -23,7 +27,10 @@ export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 				{offreEmploi.description && (
 					<div>
 						<h3>Description du poste</h3>
-						<p dangerouslySetInnerHTML={{__html: descriptionOffreEmploi}}/>
+						{descriptionContientDuHtml
+							? <div dangerouslySetInnerHTML={{__html: descriptionOffreEmploi}}/>
+							: <DescriptionOffreEmploi description={offreEmploi.description}/>
+						}
 					</div>
 				)}
 				{offreEmploi.compétenceList.length > 0 && (
@@ -70,5 +77,29 @@ export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 				)}
 			</section>
 		</main>
+	);
+}
+
+function DescriptionOffreEmploi({description}: { description?: string }) {
+	return (
+		<>
+			{parseDescriptionToBlocks(description).map((block, index) => block.type === 'list'
+				? (
+					<ul key={index}>
+						{block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}
+					</ul>
+				)
+				: (
+					<p key={index}>
+						{block.lines.map((line, lineIndex) => (
+							<React.Fragment key={lineIndex}>
+								{lineIndex > 0 && <br/>}
+								{line}
+							</React.Fragment>
+						))}
+					</p>
+				),
+			)}
+		</>
 	);
 }
