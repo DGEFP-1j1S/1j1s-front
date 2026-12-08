@@ -42,5 +42,22 @@ describe('ConsulterMission', () => {
 			expect(lienPostuler).toBeVisible();
 			expect(lienPostuler).toHaveAttribute('href', offreMission.url);
 		});
+
+		it('affiche les puces de la description sous forme de liste, en rattachant les lignes indentées à leur puce', () => {
+			const offreMission = {
+				...anAmbassadeurDuDonDeVêtementMission(),
+				description: 'Je participe à :\n\n • la récupération des produits ;\n • la préparation des espaces en appliquant les règles de\n   sécurisation sanitaire ;\n\nCette mission est accessible à tous.',
+			};
+
+			render(<DependenciesProvider sessionStorageService={aStorageService()}><ConsulterMissionEngagement missionEngagement={offreMission} /></DependenciesProvider>);
+
+			const elements = screen.getAllByRole('listitem').map((item) => item.textContent);
+			expect(screen.getByText('Je participe à :').tagName).toBe('P');
+			expect(elements).toEqual(expect.arrayContaining([
+				'la récupération des produits ;',
+				'la préparation des espaces en appliquant les règles de sécurisation sanitaire ;',
+			]));
+			expect(screen.getByText('Cette mission est accessible à tous.')).toBeVisible();
+		});
 	});
 });

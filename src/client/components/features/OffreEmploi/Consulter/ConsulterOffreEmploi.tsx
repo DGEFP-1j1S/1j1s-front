@@ -6,15 +6,11 @@ import { TagList } from '~/client/components/ui/Tag/TagList';
 import useSanitize from '~/client/hooks/useSanitize';
 import { Offre } from '~/server/offres/domain/offre';
 
-const HTML_TAG_REGEX = /<[a-z][^>]*>/i;
-
 interface ConsulterOffreEmploiProps {
 	offreEmploi: Offre
 }
 
 export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
-	const descriptionOffreEmploi = useSanitize(offreEmploi.description);
-	const descriptionContientDuHtml = HTML_TAG_REGEX.test(offreEmploi.description ?? '');
 	const salaireOffreEmploi = useSanitize(offreEmploi.salaire);
 	return (
 		<main id="contenu" className="fr-container">
@@ -27,10 +23,7 @@ export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 				{offreEmploi.description && (
 					<div>
 						<h3>Description du poste</h3>
-						{descriptionContientDuHtml
-							? <div dangerouslySetInnerHTML={{__html: descriptionOffreEmploi}}/>
-							: <DescriptionStructuree description={offreEmploi.description}/>
-						}
+						<DescriptionStructuree description={offreEmploi.description}/>
 					</div>
 				)}
 				{offreEmploi.compétenceList.length > 0 && (

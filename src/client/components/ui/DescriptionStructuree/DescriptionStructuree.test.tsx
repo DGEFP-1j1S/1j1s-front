@@ -24,4 +24,19 @@ describe('DescriptionStructuree', () => {
 		const paragraphe = screen.getByText('Normes d‘hygiène', { exact: false });
 		expect(paragraphe).toContainHTML('Normes d‘hygiène<br>Prévention Sécurité - SST');
 	});
+
+	it('conserve le rendu HTML nettoyé quand la description contient des balises', () => {
+		render(<DescriptionStructuree description="<p>Description en HTML</p>" />);
+
+		expect(screen.getByText('Description en HTML')).toBeVisible();
+		expect(screen.queryByRole('list')).not.toBeInTheDocument();
+	});
+
+	it('affiche les lignes numérotées sous forme de liste ordonnée', () => {
+		render(<DescriptionStructuree description={'Le message :\n1. Premier.\n2. Second.'} />);
+
+		const liste = screen.getByRole('list');
+		expect(liste.tagName).toBe('OL');
+		expect(within(liste).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Premier.', 'Second.']);
+	});
 });

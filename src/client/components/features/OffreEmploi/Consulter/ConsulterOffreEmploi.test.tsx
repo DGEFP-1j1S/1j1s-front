@@ -84,13 +84,5 @@ describe('ConsulterOffreEmploi', () => {
 			expect(éléments).toEqual(expect.arrayContaining(['Service au comptoir', 'Entretien de la verrerie']));
 			expect(screen.getByText('Vous travaillez le weekend.')).toBeVisible();
 		});
-
-		it('conserve le rendu HTML quand la description contient déjà des balises', () => {
-			const offreEmploi = { ...anOffreEmploi(), description: '<p>Description en HTML</p>', salaire: undefined };
-
-			render(<DependenciesProvider sessionStorageService={aStorageService()}><ConsulterOffreEmploi offreEmploi={offreEmploi} /></DependenciesProvider>);
-
-			expect(screen.getByText('sanitized')).toBeVisible();
-		});
 	});
 });
