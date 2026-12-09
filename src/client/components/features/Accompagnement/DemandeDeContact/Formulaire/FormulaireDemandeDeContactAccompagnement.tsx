@@ -59,6 +59,7 @@ export function FormulaireDemandeDeContactAccompagnement({
 							<Champ.Label.Complement>Exemple : Jean</Champ.Label.Complement>
 						</Champ.Label>
 						<Champ.Input
+							autoComplete="given-name"
 							render={Input}
 							type="text"
 							name="firstname"
@@ -74,6 +75,7 @@ export function FormulaireDemandeDeContactAccompagnement({
 							<Champ.Label.Complement>Exemple : Dupont</Champ.Label.Complement>
 						</Champ.Label>
 						<Champ.Input
+							autoComplete="family-name"
 							render={Input}
 							type="text"
 							name="lastname"
@@ -91,6 +93,7 @@ export function FormulaireDemandeDeContactAccompagnement({
 							<Champ.Label.Complement>Exemple : jean.dupont@gmail.com</Champ.Label.Complement>
 						</Champ.Label>
 						<Champ.Input
+							autoComplete="email"
 							render={Input}
 							pattern={emailRegex}
 							validation={validerEmail}
@@ -107,6 +110,7 @@ export function FormulaireDemandeDeContactAccompagnement({
 							<Champ.Label.Complement>Exemple : 0606060606</Champ.Label.Complement>
 						</Champ.Label>
 						<Champ.Input
+							autoComplete="tel"
 							render={Input}
 							pattern={telFrRegex}
 							validation={validerTelephone}
@@ -132,7 +136,7 @@ export function FormulaireDemandeDeContactAccompagnement({
 				</div>
 
 				<div className="fr-col-12 fr-col-lg-6">
-					<ComboboxCommune required />
+					<ComboboxCommune required autoComplete="address-level2" />
 				</div>
 			</div>
 

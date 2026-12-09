@@ -11,11 +11,11 @@ import {
 } from '~/server/etablissement-accompagnement/domain/etablissementAccompagnement';
 
 interface ModalDemandeDeContactAccompagnementProps {
-	contactÉtablissementAccompagnement: ContactEtablissementAccompagnement
+	contactEtablissementAccompagnement: ContactEtablissementAccompagnement
 	modaleId: string
 }
 
-export function ModalDemandeDeContactAccompagnement({ contactÉtablissementAccompagnement, modaleId }: ModalDemandeDeContactAccompagnementProps) {
+export function ModalDemandeDeContactAccompagnement({ contactEtablissementAccompagnement, modaleId }: ModalDemandeDeContactAccompagnementProps) {
 
 	const modaleSuccesId = `modale-formulaire-succes-${useId().replace(/:/g, '')}`;
 	const modaleEchecId = `modale-formulaire-echec-${useId().replace(/:/g, '')}`;
@@ -34,10 +34,10 @@ export function ModalDemandeDeContactAccompagnement({ contactÉtablissementAccom
 				id={modaleId}
 				titre="Formulaire de contact"
 			>
-				<h1>Je souhaite être contacté(e) par la Mission Locale</h1>
+				<h3 className="fr-h2">Je souhaite être contacté(e) par la Mission Locale</h3>
 				<p className="fr-text--sm">Tous les champs sont obligatoires sauf mention contraire</p>
 				<FormulaireDemandeDeContactAccompagnement
-					contactEtablissementAccompagnement={contactÉtablissementAccompagnement}
+					contactEtablissementAccompagnement={contactEtablissementAccompagnement}
 					onSuccess={() => ouvrirModal(modaleSuccesId)}
 					onFailure={() => ouvrirModal(modaleEchecId)}
 				/>
