@@ -76,7 +76,7 @@ export function ResultatRechercherAccompagnement({etablissement}: RésultatReche
 			{
 				isMissionLocale && etablissement.email && (
 					<ModalDemandeDeContactAccompagnement
-						contactÉtablissementAccompagnement={{
+						contactEtablissementAccompagnement={{
 							email: etablissement.email,
 							nom: etablissement.nom,
 							type: etablissement.type,
