@@ -46,7 +46,7 @@ export function FormulaireRechercheAccompagnement() {
 	async function updateRechercheAccompagnementQueryParams(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const query = getFormAsQuery(event.currentTarget, accompagnementQueryParams, false);
-		return router.push({query}, undefined, {shallow: true});
+		return router.push({ query }, undefined, { scroll: false });
 	}
 
 	return (
