@@ -17,7 +17,12 @@ const FootnoteComponent = forwardRef<HTMLParagraphElement, FootnoteProps>(functi
 }, ref) {
 	return (
 		<p {...pProps} ref={ref}>
-			<abbr title="note de pied de page">*</abbr> {children} <Link href={`#${htmlFor}`} aria-label="Retour à la référence"><Icon name="arrow-up" className={styles.icon} /></Link>
+			<abbr title="note de pied de page">*</abbr>
+			{` ${children} `}
+			<Link href={`#${htmlFor}`}>
+				<Icon name="arrow-up" className={styles.icon}/>
+				<span className="fr-sr-only">Retour à la référence</span>
+			</Link>
 		</p>
 	);
 });
