@@ -11,8 +11,6 @@ import { NullCookiesService } from '~/client/services/cookies/null/null.cookies.
 import { TarteAuCitronCookiesService } from '~/client/services/cookies/tarteaucitron/tarteAuCitron.cookies.service';
 import { DateService } from '~/client/services/date/date.service';
 import { JsDateService } from '~/client/services/date/js/js.date.service';
-import { BffDemandeDeContactService } from '~/client/services/demandeDeContact/bff.demandeDeContact.service';
-import { DemandeDeContactService } from '~/client/services/demandeDeContact/demandeDeContact.service';
 import {
 	BffEtablissementAccompagnementService,
 } from '~/client/services/etablissementAccompagnement/bff.etablissementAccompagnement.service';
@@ -80,7 +78,6 @@ export type Dependencies = {
 	cookiesService: CookiesService
 	analyticsService: ManualAnalyticsService
 	evenementAnalyticsService: EvenementAnalyticsService
-	demandeDeContactService: DemandeDeContactService
 	formationInitialeService: FormationInitialeInterface
 	localisationService: LocalisationService
 	metierLbaService: MetierService
@@ -114,7 +111,6 @@ export default function dependenciesContainer(sessionId?: string): Dependencies 
 	const formationInitialeService = new FormationInitialeService(httpClientService);
 	const localisationService = new BffLocalisationService(httpClientService);
 	const missionEngagementService = new BffMissionEngagementService(httpClientService);
-	const demandeDeContactService = new BffDemandeDeContactService(httpClientService);
 	const établissementAccompagnementService = new BffEtablissementAccompagnementService(httpClientService);
 	const emploiEuropeService = new BffEmploiEuropeService(httpClientService);
 	const stageService = new BffStageService(httpClientService);
@@ -167,7 +163,6 @@ export default function dependenciesContainer(sessionId?: string): Dependencies 
 		analyticsService,
 		cookiesService,
 		dateService,
-		demandeDeContactService,
 		emploiEuropeService,
 		evenementAnalyticsService,
 		formationInitialeService,
