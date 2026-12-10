@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.371.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.370.1...v3.371.0) (2026-12-10)
+
+
+### Features
+
+* remplacement formulair CEJ par rediretions ([8a63fd8](https://github.com/DGEFP-1j1S/1j1s-front/commit/8a63fd8a56266d824d839c742788157ffa15340d))
+
+
+### Bug Fixes
+
+* **a11y:** formulaire contact ML et note de pied de page ([#3853](https://github.com/DGEFP-1j1S/1j1s-front/issues/3853)) ([b90596b](https://github.com/DGEFP-1j1S/1j1s-front/commit/b90596bd696b4603677d5eda1bd5a16897b4b415))
+* **a11y:** page recherche d'accompagnement ([#3854](https://github.com/DGEFP-1j1S/1j1s-front/issues/3854)) ([4ffc221](https://github.com/DGEFP-1j1S/1j1s-front/commit/4ffc2215aeb93a7aa619ee6668316c435d9a9ed9))
+* **a11y:** parsing et mise en forme du texte de description des offres d'emploi FT ([#3849](https://github.com/DGEFP-1j1S/1j1s-front/issues/3849)) ([779727b](https://github.com/DGEFP-1j1S/1j1s-front/commit/779727b3b55cef5f2cb60b652d069b79b48b393f))
+* **a11y:** restitutions des interactions sur les multiselect sans recherche ([#3856](https://github.com/DGEFP-1j1S/1j1s-front/issues/3856)) ([faca7e7](https://github.com/DGEFP-1j1S/1j1s-front/commit/faca7e718a15338d403872925facd68b0c90dc13))
+* test composant accompagnement ([#3855](https://github.com/DGEFP-1j1S/1j1s-front/issues/3855)) ([f5730d0](https://github.com/DGEFP-1j1S/1j1s-front/commit/f5730d0bf464768e3403f31f4ae3894a096c9e13))
+
 ## [3.370.1](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.370.0...v3.370.1) (2026-12-08)
 
 
