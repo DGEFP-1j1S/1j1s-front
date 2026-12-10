@@ -1,5 +1,6 @@
 import React from "react";
 import { ConsulterOffreLayout } from '~/client/components/layouts/ConsulterOffre/ConsulterOffreLayout';
+import { DescriptionStructuree } from '~/client/components/ui/DescriptionStructuree/DescriptionStructuree';
 import { Link } from '~/client/components/ui/Link/Link';
 import { Formation } from '~/server/formations/domain/formation';
 import { Statistique } from '~/server/formations/domain/statistique';
@@ -28,8 +29,8 @@ export function ConsulterFormationAlternance({ formation, statistiques }: { form
 				</header>
 
 				<section className="fr-mb-5w">
-					{formationDetail("Description de la formation :", formation.description)}
-					{formationDetail("Objectifs de la formation :", formation.objectif)}
+					{formationDetail("Description de la formation :", formation.description, true)}
+					{formationDetail("Objectifs de la formation :", formation.objectif, true)}
 					{formationDetail("Durée de la formation :", formation.dureeIndicative)}
 					{displayInformationCentreFormation && (formationDetail("Informations sur le centre de formation :", formation.adresse.adresseComplete))}
 				</section>
@@ -39,11 +40,11 @@ export function ConsulterFormationAlternance({ formation, statistiques }: { form
 	);
 }
 
-function formationDetail(titre: string, detail?: string) {
+function formationDetail(titre: string, detail?: string, estStructure = false) {
 	return detail && (
 			<>
 				<h2 className="fr-h5">{titre}</h2>
-				<p>{detail}</p>
+				{estStructure ? <DescriptionStructuree description={detail} /> : <p>{detail}</p>}
 			</>
 		)
 }

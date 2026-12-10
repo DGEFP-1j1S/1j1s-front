@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { ConsulterOffreLayout } from '~/client/components/layouts/ConsulterOffre/ConsulterOffreLayout';
+import { DescriptionStructuree } from '~/client/components/ui/DescriptionStructuree/DescriptionStructuree';
 import { Link } from '~/client/components/ui/Link/Link';
 import useSanitize from '~/client/hooks/useSanitize';
 import { formatCarriageReturnToHtml } from '~/client/utils/formatCarriageReturnToHtml';
@@ -14,9 +15,6 @@ interface ConsulterMissionEngagementProps {
 export function ConsulterMissionEngagement({
 	missionEngagement,
 }: ConsulterMissionEngagementProps) {
-	const descriptionMissionEngagement = useSanitize(
-		formatCarriageReturnToHtml(missionEngagement.description),
-	);
 	const localisationMissionEngagement = useSanitize(
 		formatCarriageReturnToHtml(missionEngagement.localisation),
 	);
@@ -50,7 +48,7 @@ export function ConsulterMissionEngagement({
 				{missionEngagement.description && (
 					<>
 						<h2 className="fr-h5">Quoi ? </h2>
-						<p dangerouslySetInnerHTML={{ __html: descriptionMissionEngagement }} />
+						<DescriptionStructuree description={missionEngagement.description} />
 					</>
 				)}
 				{missionEngagement.debutContrat && (
