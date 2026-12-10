@@ -43,6 +43,8 @@ export function RechercherSolutionLayout(props: RechercherSolutionLayoutProps) {
 		footnote,
 	} = props;
 
+	const isEnChargement = !isEtatInitial && !erreurRecherche && isChargement;
+	const isResultats = !isEtatInitial && !erreurRecherche && !isChargement && nombreTotalSolutions > 0;
 
 	function getResultatsDeRecherche() {
 		if (isEtatInitial) {
@@ -82,33 +84,22 @@ export function RechercherSolutionLayout(props: RechercherSolutionLayoutProps) {
 			);
 		}
 
-		const isRechercheEnCoursOuPlusieursResultats = nombreTotalSolutions !== undefined && nombreTotalSolutions > 0;
-		if (isRechercheEnCoursOuPlusieursResultats) {
+		if (isResultats) {
 			return (
-				<>
-					<div className="fr-container fr-py-5w">
-							{etiquettesRecherche}
-							<div role="status" className="flex align-items--center">
-								{ imageUrl && (<Image className="fr-mr-2w" src={imageUrl} height={108} width={108} alt=""/>) }
-								<h2 className="fr-mb-0">{messageResultatRecherche}</h2>
+				<div className="fr-container fr-pb-5w">
+					{listeSolutionElement}
+					{footnote && <div className={styles.footnote}>{footnote}</div>}
+					{paginationOffset && nombreTotalSolutions && nombreTotalSolutions > paginationOffset && (
+						<div className="fr-grid-row fr-mt-3w">
+							<div className="fr-m-auto">
+								<Pagination
+									numberOfResult={nombreTotalSolutions}
+									numberOfResultPerPage={paginationOffset}
+									maxPage={maxPage} />
 							</div>
-					</div>
-
-					<div className="fr-container fr-pb-5w">
-						{listeSolutionElement}
-						{footnote && <div className={styles.footnote}>{footnote}</div>}
-						{paginationOffset && nombreTotalSolutions && nombreTotalSolutions > paginationOffset && (
-							<div className="fr-grid-row fr-mt-3w">
-								<div className="fr-m-auto">
-									<Pagination
-										numberOfResult={nombreTotalSolutions}
-										numberOfResultPerPage={paginationOffset}
-										maxPage={maxPage} />
-								</div>
-							</div>
-						)}
-					</div>
-				</>
+						</div>
+					)}
+				</div>
 			);
 		}
 	}
@@ -116,9 +107,21 @@ export function RechercherSolutionLayout(props: RechercherSolutionLayoutProps) {
 	return (
 		<>
 			{banniere}
-			<div className="fr-pb-5w" aria-busy={isChargement} aria-live="polite">
+			<div className="fr-pb-5w">
 				<div className="fr-container ">
 					{formulaireRecherche}
+				</div>
+				{isResultats && <div className="fr-container fr-pt-5w">{etiquettesRecherche}</div>}
+				<div role="status">
+					{isEnChargement && <p className="fr-sr-only">Chargement des résultats en cours</p>}
+					{isResultats && (
+						<div className="fr-container fr-pb-5w">
+							<div className="flex align-items--center">
+								{ imageUrl && (<Image className="fr-mr-2w" src={imageUrl} height={108} width={108} alt=""/>) }
+								<h2 className="fr-mb-0">{messageResultatRecherche}</h2>
+							</div>
+						</div>
+					)}
 				</div>
 				{getResultatsDeRecherche()}
 			</div>
