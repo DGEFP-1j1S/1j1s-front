@@ -1,12 +1,10 @@
 /// <reference types="cypress" />
 /// <reference types="@testing-library/cypress" />
 
-import { TypeEtablissement } from '~/server/etablissement-accompagnement/domain/etablissementAccompagnement';
-import {
-	anEtablissementAccompagnement,
-	anEtablissementAccompagnementList,
-} from '~/server/etablissement-accompagnement/domain/etablissementAccompagnement.fixture';
 import { aCommuneList } from '~/server/localisations/domain/localisationAvecCoordonnees.fixture';
+
+import deuxMissionsLocalesResponse from '../fixture/etablissements-publics/deuxMissionsLocalesResponse.fixture.json';
+import uneMissionLocaleResponse from '../fixture/etablissements-publics/uneMissionLocaleResponse.fixture.json';
 
 describe('Parcours Accompagnement', () => {
 	beforeEach(() => {
@@ -30,19 +28,9 @@ describe('Parcours Accompagnement', () => {
         cy.get('li[role="option"]').first().click()
 				cy.findByRole('combobox', { name: 'Type d‘accompagnement Exemple : Missions locales' }).select(1);
 
-				const apiResponse = [
-					anEtablissementAccompagnement({ id: '1' }),
-					anEtablissementAccompagnement({ id: '2' }),
-				];
-
-				cy.intercept({
-					method: 'GET',
-					path: '/api/etablissements-accompagnement*',
-				}, JSON.stringify(apiResponse))
-					.as('recherche-accompagnement');
+				cy.task('choisirReponseEtablissementsPublics', deuxMissionsLocalesResponse);
 
 				cy.findByRole('button', { name: 'Rechercher' }).click();
-				cy.wait('@recherche-accompagnement');
 
 				cy.findByRole('list', { name: 'Établissements d’accompagnement' })
 					.children('li')
@@ -64,15 +52,8 @@ describe('Parcours Accompagnement', () => {
 
 				cy.findByRole('combobox', { name: 'Type d‘accompagnement Exemple : Missions locales' }).select(1);
 
-				cy.intercept(
-					'GET',
-					'/api/etablissements-accompagnement*',
-					JSON.stringify(anEtablissementAccompagnementList({
-						type: TypeEtablissement.MISSION_LOCALE,
-					})),
-				).as('recherche-accompagnement');
+				cy.task('choisirReponseEtablissementsPublics', uneMissionLocaleResponse);
 				cy.findByRole('button', { name: 'Rechercher' }).click();
-				cy.wait('@recherche-accompagnement');
 
 				cy.findByRole('list', { name: 'Établissements d’accompagnement' })
 					.children('li')
@@ -120,7 +101,7 @@ describe('Parcours Accompagnement', () => {
 
 	describe('quand l‘utilisateur ajoute des paramètre incorrecte à la query', () => {
 		it('affiche le message "Erreur - Demande incorrecte"', () => {
-			cy.visit('/accompagnement?codeCommune=46102&oui=non');
+			cy.visit('/accompagnement?codeCommune=46102&oui=non', { failOnStatusCode: false });
 			cy.findByText('Erreur - Demande incorrecte').should('be.visible');
 		});
 	});
