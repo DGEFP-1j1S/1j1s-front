@@ -18,8 +18,8 @@ describe("<Accompagnement />", () => {
 		render(<Accompagnement />);
 
 		// THEN
-		expect(screen.getByRole("link", { name: "Je suis accompagné(e) par France Travail" })).toBeVisible();
-		expect(screen.getByRole("link", { name: "Je suis accompagné(e) par une Mission Locale" })).toBeVisible();
-		expect(screen.getByRole("link", { name: "Je ne bénéficie d’aucun accompagnement" })).toBeVisible();
+		expect(screen.getByRole("button", { name: "Je suis accompagné-e par France Travail" })).toBeVisible();
+		expect(screen.getByRole("button", { name: "Je suis accompagné-e par une Mission Locale" })).toBeVisible();
+		expect(screen.getByRole("button", { name: "Je ne bénéficie d’aucun accompagnement" })).toBeVisible();
 	});
 });
