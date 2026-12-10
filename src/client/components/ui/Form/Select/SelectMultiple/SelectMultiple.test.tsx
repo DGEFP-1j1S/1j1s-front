@@ -5,6 +5,7 @@ import React, { FormEvent } from 'react';
 import { KeyBoard } from '~/client/components/keyboard.fixture';
 import { Champ } from '~/client/components/ui/Form/Champ/Champ';
 import { SelectMultiple } from '~/client/components/ui/Form/Select/SelectMultiple';
+import { nomOptionSelectionnee } from '~/client/components/ui/Form/Select/SelectOption/nomOptionSelectionnee.fixture';
 import { mockScrollIntoView } from '~/client/components/window.mock';
 
 const SELECT_MULTIPLE_LABEL_DEFAULT_OPTION = 'Sélectionnez vos choix';
@@ -431,6 +432,88 @@ describe('<SelectMultiple/>', () => {
 			expect(option2).toHaveAttribute('aria-selected', 'true');
 		});
 
+		describe('annonce de l‘état de sélection aux lecteurs d‘écran', () => {
+			function renderSelectMultiple(props: Partial<React.ComponentProps<typeof SelectMultiple>> = {}) {
+				return render(<SelectMultiple optionsAriaLabel={'options'} {...props}>
+					<SelectMultiple.Option value="1">options 1</SelectMultiple.Option>
+					<SelectMultiple.Option value="2">options 2</SelectMultiple.Option>
+				</SelectMultiple>);
+			}
+
+			it('ajoute « , sélectionné » au nom accessible d‘une option cochée uniquement', async () => {
+				const user = userEvent.setup();
+				renderSelectMultiple({ defaultValue: ['1'] });
+
+				await user.click(screen.getByRole('combobox'));
+
+				expect(screen.getByRole('option', { name: nomOptionSelectionnee('options 1') })).toHaveAttribute('aria-selected', 'true');
+				expect(screen.getByRole('option', { name: 'options 2' })).toHaveAttribute('aria-selected', 'false');
+			});
+
+			it('retire « , sélectionné » du nom accessible quand l‘option est décochée', async () => {
+				const user = userEvent.setup();
+				renderSelectMultiple();
+
+				await user.click(screen.getByRole('combobox'));
+				await user.click(screen.getByRole('option', { name: 'options 1' }));
+				expect(screen.getByRole('option', { name: nomOptionSelectionnee('options 1') })).toBeVisible();
+
+				await user.click(screen.getByRole('option', { name: nomOptionSelectionnee('options 1') }));
+
+				expect(screen.getByRole('option', { name: 'options 1' })).toHaveAttribute('aria-selected', 'false');
+			});
+
+			it('annonce « ajouté » dans une zone aria-live quand une option est cochée', async () => {
+				const user = userEvent.setup();
+				renderSelectMultiple();
+
+				await user.click(screen.getByRole('combobox'));
+				await user.click(screen.getByRole('option', { name: 'options 1' }));
+
+				expect(screen.getByText('options 1 ajouté')).toHaveAttribute('aria-live', 'polite');
+			});
+
+			it('annonce « retiré » dans la zone aria-live quand une option est décochée', async () => {
+				const user = userEvent.setup();
+				renderSelectMultiple({ defaultValue: ['1'] });
+
+				await user.click(screen.getByRole('combobox'));
+				await user.click(screen.getByRole('option', { name: nomOptionSelectionnee('options 1') }));
+
+				expect(screen.getByText('options 1 retiré')).toBeInTheDocument();
+				expect(screen.queryByText('options 1 ajouté')).not.toBeInTheDocument();
+			});
+
+			it('annonce le choix fait au clavier', async () => {
+				const user = userEvent.setup();
+				renderSelectMultiple();
+
+				await user.tab();
+				await user.keyboard(KeyBoard.ENTER);
+				await user.keyboard(KeyBoard.SPACE);
+
+				expect(screen.getByText('options 1 ajouté')).toBeInTheDocument();
+			});
+
+			it('vide l‘annonce quand l‘utilisateur quitte le champ', async () => {
+				const user = userEvent.setup();
+				render(<>
+					<SelectMultiple optionsAriaLabel={'options'}>
+						<SelectMultiple.Option value="1">options 1</SelectMultiple.Option>
+					</SelectMultiple>
+					<button>Suivant</button>
+				</>);
+
+				await user.click(screen.getByRole('combobox'));
+				await user.click(screen.getByRole('option', { name: 'options 1' }));
+				expect(screen.getByText('options 1 ajouté')).toBeInTheDocument();
+
+				await user.click(screen.getByRole('button', { name: 'Suivant' }));
+
+				expect(screen.queryByText('options 1 ajouté')).not.toBeInTheDocument();
+			});
+		});
+
 		describe('quand la liste d‘options est ouverte', () => {
 			it('lorsque l‘utilisateur fait "Entrer", l‘option qui a le focus visuel est ajoutée aux options séléctionnés et la liste d‘option se ferme', async () => {
 				const user = userEvent.setup();
@@ -499,7 +582,7 @@ describe('<SelectMultiple/>', () => {
 				expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
 				expect(screen.getByRole('option', {
 					hidden: true,
-					name: 'options 2',
+					name: nomOptionSelectionnee('options 2'),
 				})).toHaveAttribute('aria-selected', 'true');
 				expect(screen.getByRole('form', { name: 'form' })).toHaveFormValues({ select: '2' });
 			});
@@ -888,7 +971,7 @@ describe('<SelectMultiple/>', () => {
 
 			expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
 				tagName: 'LI',
-				textContent: 'options 2',
+				textContent: expect.stringContaining('options 2'),
 			}));
 		});
 

@@ -38,9 +38,6 @@ import {
 	DemandeDeContactAccompagnementRepository,
 } from '~/server/demande-de-contact/infra/repositories/accompagnement/demandeDeContactAccompagnement.repository';
 import {
-	DemandeDeContactCEJRepository,
-} from '~/server/demande-de-contact/infra/repositories/cej/demandeDeContactCEJ.repository';
-import {
 	OffresEmploiDependencies,
 	offresEmploiDependenciesContainer,
 } from '~/server/emplois/configuration/dependencies.container';
@@ -370,12 +367,8 @@ export function dependenciesContainer(): Dependencies {
 		serverConfigurationService.getConfiguration().MAILER_SERVICE_REDIRECT_TO || undefined,
 	);
 	const demandeDeContactAccompagnementRepository = new DemandeDeContactAccompagnementRepository(mailRepository);
-	const demandeDeContactCEJRepository = new DemandeDeContactCEJRepository(cmsService);
 
-	const demandeDeContactDependencies = demandeDeContactDependenciesContainer(
-		demandeDeContactAccompagnementRepository,
-		demandeDeContactCEJRepository,
-	);
+	const demandeDeContactDependencies = demandeDeContactDependenciesContainer(demandeDeContactAccompagnementRepository);
 
 	const etablissementPublicHttpClientService = new PublicHttpClientService(getApiEtablissementPublicConfig(serverConfigurationService));
 	const apiEtablissementPublicRepository = new ApiEtablissementPublicRepository(etablissementPublicHttpClientService, defaultErrorManagementService);

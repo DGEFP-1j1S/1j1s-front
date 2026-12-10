@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { DescriptionStructuree } from '~/client/components/ui/DescriptionStructuree/DescriptionStructuree';
 import { Link } from '~/client/components/ui/Link/Link';
 import { TagList } from '~/client/components/ui/Tag/TagList';
 import useSanitize from '~/client/hooks/useSanitize';
@@ -10,7 +11,6 @@ interface ConsulterOffreEmploiProps {
 }
 
 export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
-	const descriptionOffreEmploi = useSanitize(offreEmploi.description);
 	const salaireOffreEmploi = useSanitize(offreEmploi.salaire);
 	return (
 		<main id="contenu" className="fr-container">
@@ -23,7 +23,7 @@ export function ConsulterOffreEmploi({offreEmploi}: ConsulterOffreEmploiProps) {
 				{offreEmploi.description && (
 					<div>
 						<h3>Description du poste</h3>
-						<p dangerouslySetInnerHTML={{__html: descriptionOffreEmploi}}/>
+						<DescriptionStructuree description={offreEmploi.description}/>
 					</div>
 				)}
 				{offreEmploi.compétenceList.length > 0 && (

@@ -2,19 +2,10 @@ import {
 	ContactEtablissementAccompagnement,
 } from '~/server/etablissement-accompagnement/domain/etablissementAccompagnement';
 
-export type DemandeDeContactType = 'CEJ';
-
 export interface DemandeDeContact {
   prénom: string
   nom: string
   téléphone: string
-}
-
-export interface DemandeDeContactCEJ extends DemandeDeContact {
-  ville: string
-  codePostal: string
-  age: Age
-  email: string
 }
 
 export interface DemandeDeContactAccompagnement {

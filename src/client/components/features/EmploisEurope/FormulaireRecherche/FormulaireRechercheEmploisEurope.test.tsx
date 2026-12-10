@@ -9,6 +9,7 @@ import { mockLargeScreen, mockScrollIntoView, mockSmallScreen } from '~/client/c
 import { EURES_POSITION_SCHEDULE_TYPE } from '~/client/domain/codesTempsTravailEures';
 import { NiveauDEtudeValue } from '~/server/emplois-europe/domain/niveauDEtudes';
 import { EURES_CONTRACT_TYPE } from '~/server/emplois-europe/infra/typesContratEures';
+import { nomOptionSelectionnee } from '~/client/components/ui/Form/Select/SelectOption/nomOptionSelectionnee.fixture';
 
 describe('FormulaireRechercheEmploisEurope', () => {
 	beforeAll(() => {
@@ -121,7 +122,7 @@ describe('FormulaireRechercheEmploisEurope', () => {
 			await user.click(screen.getByRole('option', { name: 'Apprentissage' }));
 			expect(button).toHaveTextContent(/^Apprentissage, Bénévole$/);
 
-			await user.click(screen.getByRole('option', { name: 'Bénévole' }));
+			await user.click(screen.getByRole('option', { name: nomOptionSelectionnee('Bénévole') }));
 			expect(button).toHaveTextContent(/^Apprentissage$/);
 		});
 
@@ -232,7 +233,7 @@ describe('FormulaireRechercheEmploisEurope', () => {
 		const button = screen.getByRole('combobox', { name: 'Temps de travail Exemple : Temps plein, temps partiel' });
 		await user.click(button);
 
-		const optionTempsPlein = screen.getByRole('option', { name: 'Temps plein' });
+		const optionTempsPlein = screen.getByRole('option', { name: nomOptionSelectionnee('Temps plein') });
 		expect(optionTempsPlein).toHaveAttribute('aria-selected', 'true');
 	});
 	it('laisse le champ localisation vide si il manque le code pays dans les query params', async () => {

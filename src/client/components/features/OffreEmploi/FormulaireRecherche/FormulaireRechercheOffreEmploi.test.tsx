@@ -11,6 +11,7 @@ import { DependenciesProvider } from '~/client/context/dependenciesContainer.con
 import { referentielDomaineList } from '~/client/domain/referentielDomaineList';
 import { aLocalisationService } from '~/client/services/localisation/localisation.service.fixture';
 import { CONTRAT_CDD, CONTRAT_SAISONNIER, EXPÉRIENCE_DEBUTANT, TEMPS_PLEIN } from '~/server/offres/domain/offre';
+import { nomOptionSelectionnee } from '~/client/components/ui/Form/Select/SelectOption/nomOptionSelectionnee.fixture';
 
 describe('FormulaireRechercheOffreEmploi', () => {
 	beforeEach(() => {
@@ -65,7 +66,7 @@ describe('FormulaireRechercheOffreEmploi', () => {
 				await user.click(screen.getByRole('option', { name: CONTRAT_CDD.libelléCourt }));
 				expect(selectTypeContrat).toHaveTextContent(new RegExp(`^${CONTRAT_CDD.libelléCourt}, ${CONTRAT_SAISONNIER.libelléCourt}$`));
 
-				await user.click(screen.getByRole('option', { name: CONTRAT_SAISONNIER.libelléCourt }));
+				await user.click(screen.getByRole('option', { name: nomOptionSelectionnee(CONTRAT_SAISONNIER.libelléCourt) }));
 				expect(selectTypeContrat).toHaveTextContent(new RegExp(`^${CONTRAT_CDD.libelléCourt}$`));
 			});
 		});
@@ -171,10 +172,10 @@ describe('FormulaireRechercheOffreEmploi', () => {
 				const localisation = screen.getByRole('combobox', { name: /Localisation/i });
 				expect(localisation).toHaveValue('Paris (75010)');
 
-				expect(screen.getByRole('option', { hidden: true, name: CONTRAT_CDD.libelléCourt })).toHaveAttribute('aria-selected', 'true');
+				expect(screen.getByRole('option', { hidden: true, name: nomOptionSelectionnee(CONTRAT_CDD.libelléCourt) })).toHaveAttribute('aria-selected', 'true');
 				expect(screen.getByRole('option', { hidden: true, name: TEMPS_PLEIN.libellé })).toHaveProperty('selected', true);
 				expect(screen.getByRole('option', { hidden: true, name: EXPÉRIENCE_DEBUTANT.libellé })).toHaveProperty('selected', true);
-				expect(screen.getByRole('option', { hidden: true, name: referentielDomaineList[0].libelle })).toHaveAttribute('aria-selected', 'true');
+				expect(screen.getByRole('option', { hidden: true, name: nomOptionSelectionnee(referentielDomaineList[0].libelle) })).toHaveAttribute('aria-selected', 'true');
 			});
 		});
 		describe('que le type de localisation est un département', () => {
@@ -203,10 +204,10 @@ describe('FormulaireRechercheOffreEmploi', () => {
 				const localisation = screen.getByRole('combobox', { name: /Localisation/i });
 				expect(localisation).toHaveValue('Paris (75)');
 
-				expect(screen.getByRole('option', { hidden: true, name: CONTRAT_CDD.libelléCourt })).toHaveAttribute('aria-selected', 'true');
+				expect(screen.getByRole('option', { hidden: true, name: nomOptionSelectionnee(CONTRAT_CDD.libelléCourt) })).toHaveAttribute('aria-selected', 'true');
 				expect(screen.getByRole('option', { hidden: true, name: TEMPS_PLEIN.libellé })).toHaveProperty('selected', true);
 				expect(screen.getByRole('option', { hidden: true, name: EXPÉRIENCE_DEBUTANT.libellé })).toHaveProperty('selected', true);
-				expect(screen.getByRole('option', { hidden: true, name: referentielDomaineList[0].libelle })).toHaveAttribute('aria-selected', 'true');
+				expect(screen.getByRole('option', { hidden: true, name: nomOptionSelectionnee(referentielDomaineList[0].libelle) })).toHaveAttribute('aria-selected', 'true');
 			});
 		});
 	});

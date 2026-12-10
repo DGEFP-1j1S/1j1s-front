@@ -41,8 +41,6 @@ const serviceCivique: BreadcrumbItem = { href: "/service-civique", label: "Servi
 const annoncesLogement: BreadcrumbItem = { href: "/logements/annonces", label: "Annonces de logement" };
 const faq: BreadcrumbItem = { href: "/faq", label: "FAQ" };
 const actualites: BreadcrumbItem = { href: "/actualites", label: "Actualités" };
-const contratEngagementJeune: BreadcrumbItem = { href: "/contrat-engagement-jeune", label: "Contrat d'Engagement Jeune" };
-const formulaireContactMissionLocale: BreadcrumbItem = { href: "/contrat-engagement-jeune/je-suis-accompagne-e-par-une-mission-locale", label: "Formulaire de contact" };
 
 export const filDArianeConfig: Record<string, FilDArianeEntry> = {
 	"/1jeune1permis": { label: "Aides au permis de conduire", parents: [] },
@@ -62,9 +60,6 @@ export const filDArianeConfig: Record<string, FilDArianeEntry> = {
 	"/choisir-apprentissage": { label: "Découvrir et trouver sa voie avec l'apprentissage", parents: [] },
 	"/confidentialite": { label: "Politique de confidentialité", parents: [] },
 	"/contrat-engagement-jeune": { label: "Contrat Engagement Jeune", parents: [] },
-	"/contrat-engagement-jeune/je-suis-accompagne-e-par-france-travail": { label: "Le CEJ, je me lance !", parents: [contratEngagementJeune] },
-	"/contrat-engagement-jeune/je-suis-accompagne-e-par-une-mission-locale": { label: "Formulaire de contact", parents: [contratEngagementJeune] },
-	"/contrat-engagement-jeune/je-suis-accompagne-e-par-une-mission-locale/confirmation": { label: "Confirmation", parents: [contratEngagementJeune, formulaireContactMissionLocale] },
 	"/creer-mon-cv": { label: "Créer son CV personnalisé", parents: [] },
 	"/decouvrir-les-metiers": { label: "Découvrir les métiers", parents: [] },
 	"/decouvrir-les-metiers/[nomMetier]": {

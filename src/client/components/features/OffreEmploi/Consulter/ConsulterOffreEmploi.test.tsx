@@ -68,4 +68,21 @@ describe('ConsulterOffreEmploi', () => {
 		expect(formationParagraph).not.toBeInTheDocument();
 		expect(formationList).toBeInTheDocument();
 	});
+
+	describe('description du poste', () => {
+		it('affiche les lignes à puces de la description sous forme de liste', () => {
+			const offreEmploi = {
+				...anOffreEmploi(),
+				description: 'Vos missions principales: \n- Service au comptoir\n- Entretien de la verrerie\n\nVous travaillez le weekend.',
+			};
+
+			render(<DependenciesProvider sessionStorageService={aStorageService()}><ConsulterOffreEmploi offreEmploi={offreEmploi} /></DependenciesProvider>);
+
+			const missions = screen.getByText('Vos missions principales:');
+			const éléments = screen.getAllByRole('listitem').map((item) => item.textContent);
+			expect(missions.tagName).toBe('P');
+			expect(éléments).toEqual(expect.arrayContaining(['Service au comptoir', 'Entretien de la verrerie']));
+			expect(screen.getByText('Vous travaillez le weekend.')).toBeVisible();
+		});
+	});
 });

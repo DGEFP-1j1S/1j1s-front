@@ -1,5 +1,6 @@
 import { defineConfig } from 'cypress';
 
+import { choisirReponseEtablissementsPublics, startEtablissementsPublicsMockedServer } from './cypress/etablissementsPublicsMockedServer';
 import { choisirReponseMeilisearch, startMeilisearchMockedServer } from './cypress/meilisearchMockedServer';
 
 export default defineConfig({
@@ -12,7 +13,8 @@ export default defineConfig({
 		screenshotOnRunFailure: false,
 		setupNodeEvents(on) {
 			startMeilisearchMockedServer();
-			on('task', { choisirReponseMeilisearch });
+			startEtablissementsPublicsMockedServer();
+			on('task', { choisirReponseEtablissementsPublics, choisirReponseMeilisearch });
 		},
 		video: false,
 	},
