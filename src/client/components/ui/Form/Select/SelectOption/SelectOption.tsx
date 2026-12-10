@@ -9,11 +9,12 @@ type SelectOptionProps = Omit<React.ComponentPropsWithoutRef<'li'>, 'value'> & {
 	value: { toString: () => string },
 };
 
-export function SelectOption({ className, value: valueProps, id: idProps, ...rest }: SelectOptionProps) {
+export function SelectOption({ className, value: valueProps, id: idProps, children, ...rest }: SelectOptionProps) {
 	const value = valueProps.toString();
 	const defaultId = useId();
 	const id = idProps ?? defaultId;
-	const { onOptionSelection, activeDescendant, isCurrentItemSelected } = useSelectContext();
+	const { onOptionSelection, activeDescendant, isCurrentItemSelected, announceSelectedStateInName } = useSelectContext();
+	const isSelected = isCurrentItemSelected(value);
 
 	// NOTE (BRUJ 17-05-2023): Sinon on perd le focus avant la fin du clique ==> élément invalid pour la sélection.
 	const onMouseDown = useCallback(function preventBlurOnOptionSelection(event: React.MouseEvent<HTMLLIElement>) {
@@ -28,8 +29,10 @@ export function SelectOption({ className, value: valueProps, id: idProps, ...res
 			onMouseDown={onMouseDown}
 			data-value={value.toString()}
 			onClick={() => onOptionSelection(id)}
-			aria-selected={isCurrentItemSelected(value)}
+			aria-selected={isSelected}
 			{...rest}>
+			{children}
+			{announceSelectedStateInName && isSelected && <span className="fr-sr-only">, sélectionné</span>}
 		</li>
 	);
 }

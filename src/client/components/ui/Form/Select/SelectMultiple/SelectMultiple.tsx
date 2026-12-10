@@ -10,6 +10,7 @@ import React, {
 	useMemo,
 	useReducer,
 	useRef,
+	useState,
 } from 'react';
 
 import { KeyBoard } from '~/client/components/keyboard/keyboard.enum';
@@ -70,6 +71,7 @@ export function SelectMultiple({
 	const listboxId = useId();
 
 	const { saveValueOnFocus, setTouchedOnBlur, touched } = useTouchedInput<Array<string>>();
+	const [annonceChoix, setAnnonceChoix] = useState('');
 
 	const [{
 		optionsSelectedValues,
@@ -95,8 +97,13 @@ export function SelectMultiple({
 
 		dispatch(new SelectMultipleActionSelectOption(optionId));
 		const option = document.getElementById(optionId);
-		if (option) { onChangeProps(option); }
-	}, [onChangeProps]);
+		if (option) {
+			const optionValue = option.getAttribute('data-value') ?? '';
+			const libelle = getLibellesOptionsSelectionnees(children, [optionValue])[0] ?? optionValue;
+			setAnnonceChoix(`${libelle} ${value.includes(optionValue) ? 'retiré' : 'ajouté'}`);
+			onChangeProps(option);
+		}
+	}, [children, onChangeProps, value]);
 
 	useEffect(() => {
 		if (touched) {
@@ -120,6 +127,7 @@ export function SelectMultiple({
 		if (touched) {
 			onTouchProps(touched);
 		}
+		setAnnonceChoix('');
 		dispatch(new SelectMultipleActionCloseList());
 	}, [onTouchProps, setTouchedOnBlur, value]);
 	const onFocus = useCallback(function onFocus(event: FocusEvent<HTMLButtonElement>) {
@@ -230,6 +238,7 @@ export function SelectMultiple({
 			activeDescendant: activeDescendant,
 			isCurrentItemSelected,
 			onOptionSelection: selectOption,
+			announceSelectedStateInName: true,
 		}}>
 			<div className={styles.container}>
 				<Input
@@ -276,6 +285,7 @@ export function SelectMultiple({
 					hidden={!isListOptionsOpen}>
 					{children}
 				</ul>
+				<div aria-live="polite" aria-atomic="true" className="fr-sr-only">{annonceChoix}</div>
 			</div>
 		</SelectContext.Provider>
 	);

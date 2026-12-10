@@ -5,7 +5,8 @@ import NoProviderError from '~/client/Errors/NoProviderError';
 type SelectContext = {
 	activeDescendant: string | undefined,
 	onOptionSelection: (optionId: string) => void,
-	isCurrentItemSelected: (optionValue: string) => boolean
+	isCurrentItemSelected: (optionValue: string) => boolean,
+	announceSelectedStateInName?: boolean
 }
 
 export const SelectContext = createContext<SelectContext | null>(null);
