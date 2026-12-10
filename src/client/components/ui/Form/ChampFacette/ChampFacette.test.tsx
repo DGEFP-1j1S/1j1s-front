@@ -4,6 +4,7 @@ import React from 'react';
 
 import { ChampFacette } from '~/client/components/ui/Form/ChampFacette/ChampFacette';
 import { mockScrollIntoView } from '~/client/components/window.mock';
+import { nomOptionSelectionnee } from '~/client/components/ui/Form/Select/SelectOption/nomOptionSelectionnee.fixture';
 
 describe('<ChampFacette />', () => {
 	beforeEach(() => {
@@ -25,6 +26,6 @@ describe('<ChampFacette />', () => {
 
 		await user.click(screen.getByRole('combobox', { name: 'Domaines' }));
 
-		expect(screen.getByRole('option', { name: 'Droit' })).toHaveAttribute('aria-selected', 'true');
+		expect(screen.getByRole('option', { name: nomOptionSelectionnee('Droit') })).toHaveAttribute('aria-selected', 'true');
 	});
 });

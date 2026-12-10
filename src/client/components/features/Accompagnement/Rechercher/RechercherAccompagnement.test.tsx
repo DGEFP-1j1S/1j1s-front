@@ -85,7 +85,8 @@ describe('RechercherAccompagnement', () => {
 			it('n‘affiche pas de chargement', () => {
 				renderRechercherAccompagnement({ etablissements: [] });
 
-				expect(screen.queryByRole('status')).not.toBeInTheDocument();
+				expect(screen.queryByText('Chargement des résultats en cours')).not.toBeInTheDocument();
+				expect(screen.queryByLabelText('...En cours de chargement')).not.toBeInTheDocument();
 			});
 		});
 
