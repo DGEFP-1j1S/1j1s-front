@@ -109,7 +109,7 @@ describe('<RechercherOffreStagePage />', () => {
 			const { push } = await renderPage(desResultats(), {}, ['Lyon, Part-Dieu', 'Paris']);
 			await screen.findByRole('option', { hidden: true, name: 'Lyon, Part-Dieu' });
 
-			await user.click(screen.getByRole('combobox', { name: /Localisation/ }));
+			await user.click(screen.getByRole('textbox', { name: /Localisation/ }));
 			await user.click(screen.getByRole('option', { name: 'Lyon, Part-Dieu' }));
 			await user.click(screen.getByRole('option', { name: 'Paris' }));
 			await user.click(screen.getByRole('button', { name: 'Rechercher' }));
