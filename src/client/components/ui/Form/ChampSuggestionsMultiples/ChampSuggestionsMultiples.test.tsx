@@ -1,10 +1,9 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import React from 'react';
 
 import { KeyBoard } from '~/client/components/keyboard/keyboard.enum';
 import { ChampSuggestionsMultiples } from '~/client/components/ui/Form/ChampSuggestionsMultiples/ChampSuggestionsMultiples';
-import { mockScrollIntoView } from '~/client/components/window.mock';
 import { createSuccess } from '~/server/errors/either';
 
 async function afficherChamp(rechercher = vi.fn().mockResolvedValue(createSuccess(['Paris', 'Lyon'])), valeursInitiales: Array<string> = []) {
@@ -28,15 +27,11 @@ function valeursDuFormulaire() {
 }
 
 describe('<ChampSuggestionsMultiples />', () => {
-	beforeEach(() => {
-		mockScrollIntoView();
-	});
-
 	it('propose les valeurs les plus fréquentes dès l‘ouverture', async () => {
 		const user = userEvent.setup();
 		await afficherChamp();
 
-		await user.click(screen.getByRole('combobox', { name: 'Localisation' }));
+		await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
 
 		expect(screen.getAllByRole('option').map((option) => option.textContent)).toStrictEqual(['Paris', 'Lyon']);
 	});
@@ -45,77 +40,168 @@ describe('<ChampSuggestionsMultiples />', () => {
 		const user = userEvent.setup();
 		const rechercher = await afficherChamp();
 
-		await user.type(screen.getByRole('combobox', { name: 'Localisation' }), 'ly');
+		await user.type(screen.getByRole('textbox', { name: 'Localisation' }), 'ly');
 
 		expect(rechercher).toHaveBeenLastCalledWith('ly');
 	});
 
-	it('envoie les valeurs cochées dans le formulaire et les garde en tête de liste', async () => {
+	it('envoie les valeurs cochées dans le formulaire', async () => {
 		const user = userEvent.setup();
 		await afficherChamp(vi.fn().mockResolvedValue(createSuccess(['Paris', 'Lyon'])), ['Marseille']);
 
-		await user.click(screen.getByRole('combobox', { name: 'Localisation' }));
+		await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
 		await user.click(screen.getByRole('option', { name: 'Lyon' }));
 
 		expect(valeursDuFormulaire()).toStrictEqual(['Marseille', 'Lyon']);
-		expect(screen.getAllByRole('option').map((option) => option.textContent)).toStrictEqual(['Marseille', 'Lyon', 'Paris']);
-		expect(screen.getByRole('combobox', { name: 'Localisation' })).toHaveAttribute('placeholder', 'Marseille, Lyon');
 	});
 
-	it('affiche les valeurs cochées dans le champ dès qu’elles sont modifiées', async () => {
-		const user = userEvent.setup();
-		await afficherChamp();
-		const combobox = screen.getByRole('combobox', { name: 'Localisation' });
-		expect(combobox).not.toHaveAttribute('placeholder');
+	describe('annonces au lecteur d‘écran', () => {
+		it('annonce le nombre de suggestions une fois chargées', async () => {
+			const user = userEvent.setup();
+			await afficherChamp();
 
-		await user.click(combobox);
-		await user.click(screen.getByRole('option', { name: 'Paris' }));
-		expect(combobox).toHaveAttribute('placeholder', 'Paris');
+			await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
 
-		await user.click(screen.getByRole('option', { name: 'Lyon' }));
-		expect(combobox).toHaveAttribute('placeholder', 'Paris, Lyon');
+			expect(await screen.findByText('2 suggestions disponibles')).toBeInTheDocument();
+		});
 
-		await user.click(screen.getByRole('option', { name: 'Paris' }));
-		expect(combobox).toHaveAttribute('placeholder', 'Lyon');
+		it('confirme chaque ajout et chaque retrait dans une zone aria-live polite', async () => {
+			const user = userEvent.setup();
+			await afficherChamp();
+
+			await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
+			await user.click(screen.getByRole('option', { name: 'Paris' }));
+
+			const annonceAjout = screen.getByText('Paris ajouté');
+			expect(annonceAjout).toHaveAttribute('aria-live', 'polite');
+
+			await user.click(screen.getByRole('option', { name: 'Paris' }));
+
+			expect(screen.getByText('Paris retiré')).toHaveAttribute('aria-live', 'polite');
+			expect(screen.queryByText('Paris ajouté')).not.toBeInTheDocument();
+		});
+
+		it('confirme le retrait d‘une valeur supprimée depuis son tag', async () => {
+			const user = userEvent.setup();
+			await afficherChamp(undefined, ['Paris']);
+
+			await user.click(screen.getByRole('button', { name: 'Supprimer Paris' }));
+
+			expect(screen.getByText('Paris retiré')).toHaveAttribute('aria-live', 'polite');
+		});
+
+		it('efface la dernière annonce quand le focus quitte le champ', async () => {
+			const user = userEvent.setup();
+			await afficherChamp();
+			render(<button>ailleurs</button>);
+
+			await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
+			await user.click(screen.getByRole('option', { name: 'Paris' }));
+			expect(screen.getByText('Paris ajouté')).toBeInTheDocument();
+
+			await user.click(screen.getByRole('button', { name: 'ailleurs' }));
+
+			expect(screen.queryByText('Paris ajouté')).not.toBeInTheDocument();
+		});
 	});
 
-	it('restitue les valeurs cochées aux technologies d’assistance en description du champ', async () => {
-		const user = userEvent.setup();
-		await afficherChamp();
-		const combobox = screen.getByRole('combobox', { name: 'Localisation' });
-		expect(combobox).not.toHaveAccessibleDescription(/Valeurs sélectionnées/);
+	describe('choix sélectionnés', () => {
+		it('n‘affiche aucune liste de choix sélectionnés quand rien n‘est coché', async () => {
+			await afficherChamp();
 
-		await user.click(combobox);
-		await user.click(screen.getByRole('option', { name: 'Paris' }));
-		await user.click(screen.getByRole('option', { name: 'Lyon' }));
+			expect(screen.queryByRole('list', { name: 'Choix sélectionnés pour Localisation' })).not.toBeInTheDocument();
+		});
 
-		expect(combobox).toHaveAccessibleDescription(/Valeurs sélectionnées : Paris, Lyon/);
+		it('affiche les valeurs initiales sous forme de tags supprimables au nom explicite', async () => {
+			await afficherChamp(undefined, ['Paris', 'Marseille']);
+
+			const choix = screen.getByRole('list', { name: 'Choix sélectionnés pour Localisation' });
+
+			expect(within(choix).getAllByRole('button').map((bouton) => bouton.textContent)).toStrictEqual(['Paris', 'Marseille']);
+			expect(within(choix).getByRole('button', { name: 'Supprimer Paris' })).toBeVisible();
+			expect(within(choix).getByRole('button', { name: 'Supprimer Marseille' })).toBeVisible();
+		});
+
+		it('ajoute un tag à chaque valeur cochée', async () => {
+			const user = userEvent.setup();
+			await afficherChamp();
+
+			await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
+			await user.click(screen.getByRole('option', { name: 'Lyon' }));
+
+			expect(screen.getByRole('button', { name: 'Supprimer Lyon' })).toBeVisible();
+		});
+
+		it('retire la valeur du formulaire, du tag et de la liste quand on supprime un tag', async () => {
+			const user = userEvent.setup();
+			await afficherChamp(undefined, ['Paris', 'Lyon']);
+
+			await user.click(screen.getByRole('button', { name: 'Supprimer Paris' }));
+
+			expect(valeursDuFormulaire()).toStrictEqual(['Lyon']);
+			expect(screen.queryByRole('button', { name: 'Supprimer Paris' })).not.toBeInTheDocument();
+			expect(screen.getByRole('option', { hidden: true, name: 'Paris' })).toHaveAttribute('aria-selected', 'false');
+		});
+
+		it('donne le focus au tag suivant après une suppression', async () => {
+			const user = userEvent.setup();
+			await afficherChamp(undefined, ['Paris', 'Lyon', 'Lille']);
+
+			await user.click(screen.getByRole('button', { name: 'Supprimer Paris' }));
+
+			expect(screen.getByRole('button', { name: 'Supprimer Lyon' })).toHaveFocus();
+		});
+
+		it('donne le focus au tag précédent quand on supprime le dernier', async () => {
+			const user = userEvent.setup();
+			await afficherChamp(undefined, ['Paris', 'Lyon']);
+
+			await user.click(screen.getByRole('button', { name: 'Supprimer Lyon' }));
+
+			expect(screen.getByRole('button', { name: 'Supprimer Paris' })).toHaveFocus();
+		});
+
+		it('donne le focus au champ quand on supprime le dernier tag', async () => {
+			const user = userEvent.setup();
+			await afficherChamp(undefined, ['Paris']);
+
+			await user.click(screen.getByRole('button', { name: 'Supprimer Paris' }));
+
+			expect(screen.getByRole('textbox', { name: 'Localisation' })).toHaveFocus();
+		});
 	});
 
-	it('au clavier, l‘option cochée reste active : un second Entrée la décoche', async () => {
-		const user = userEvent.setup();
-		await afficherChamp();
+	describe('au clavier', () => {
+		it('coche et décoche l‘option qui a le focus sans quitter la liste ni la réordonner', async () => {
+			const user = userEvent.setup();
+			await afficherChamp();
 
-		const combobox = screen.getByRole('combobox', { name: 'Localisation' });
-		await user.click(combobox);
-		await user.keyboard(`{${KeyBoard.ARROW_DOWN}}{${KeyBoard.ENTER}}`);
+			await user.click(screen.getByRole('textbox', { name: 'Localisation' }));
+			await user.keyboard(`{${KeyBoard.ARROW_DOWN}}{${KeyBoard.ARROW_DOWN}}{${KeyBoard.ENTER}}`);
 
-		const paris = screen.getByRole('option', { name: 'Paris' });
-		expect(paris).toHaveAttribute('aria-selected', 'true');
-		expect(combobox).toHaveAttribute('aria-activedescendant', paris.id);
+			const lyon = screen.getByRole('option', { name: 'Lyon' });
+			expect(lyon).toHaveAttribute('aria-selected', 'true');
+			expect(lyon).toHaveFocus();
+			expect(valeursDuFormulaire()).toStrictEqual(['Lyon']);
 
-		await user.keyboard(`{${KeyBoard.ENTER}}`);
+			await user.keyboard(`{${KeyBoard.ENTER}}`);
 
-		expect(screen.getByRole('option', { name: 'Paris' })).toHaveAttribute('aria-selected', 'false');
-		expect(valeursDuFormulaire()).toStrictEqual([]);
+			expect(screen.getByRole('option', { name: 'Lyon' })).toHaveAttribute('aria-selected', 'false');
+			expect(valeursDuFormulaire()).toStrictEqual([]);
+			expect(screen.getAllByRole('option').map((option) => option.textContent)).toStrictEqual(['Paris', 'Lyon']);
+		});
 	});
 
-	it('affiche un message quand aucune suggestion ne correspond à la saisie', async () => {
-		const user = userEvent.setup();
-		await afficherChamp(vi.fn().mockResolvedValue(createSuccess([])));
+	describe('quand aucune suggestion ne correspond à la saisie', () => {
+		it('affiche un message annoncé dans une zone aria-live polite', async () => {
+			const user = userEvent.setup();
+			await afficherChamp(vi.fn().mockResolvedValue(createSuccess([])));
 
-		await user.type(screen.getByRole('combobox', { name: 'Localisation' }), 'zz');
+			await user.type(screen.getByRole('textbox', { name: 'Localisation' }), 'zz');
 
-		expect(await screen.findByRole('status')).toHaveTextContent('Aucune localisation');
+			const message = await screen.findByText('Aucune localisation');
+			expect(message).toBeVisible();
+			expect(screen.getByRole('status')).toHaveTextContent('Aucune localisation');
+		});
 	});
 });

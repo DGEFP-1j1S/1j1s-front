@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { FocusEvent, useEffect, useRef, useState } from 'react';
 
 import { Champ } from '~/client/components/ui/Form/Champ/Champ';
 import { ComboboxMultiple } from '~/client/components/ui/Form/Combobox/ComboboxMultiple/ComboboxMultiple';
@@ -26,15 +26,21 @@ export function ChampSuggestionsMultiples({
 	const [valeursCochees, setValeursCochees] = useState(valeursInitiales);
 	const [saisie, setSaisie] = useState('');
 	const [suggestions, setSuggestions] = useState<Array<string>>([]);
+	const [isChargement, setIsChargement] = useState(true);
+	const [annonceAction, setAnnonceAction] = useState('');
+	const [indexTagAFocaliser, setIndexTagAFocaliser] = useState<number | null>(null);
 	const derniereRecherche = useRef(0);
-	const idValeursCochees = useId();
+	const conteneurRef = useRef<HTMLDivElement>(null);
+	const listeTagsRef = useRef<HTMLUListElement>(null);
 
 	async function chargerSuggestions(nouvelleSaisie: string) {
 		// NOTE : on ignore les réponses arrivées après une recherche plus récente
 		const numeroRecherche = ++derniereRecherche.current;
+		setIsChargement(true);
 		const reponse = await rechercher(nouvelleSaisie);
 		if (numeroRecherche !== derniereRecherche.current) return;
 		setSuggestions(isSuccess(reponse) ? reponse.result : []);
+		setIsChargement(false);
 	}
 
 	useEffect(function chargerLesValeursLesPlusFrequentes() {
@@ -42,18 +48,39 @@ export function ChampSuggestionsMultiples({
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- uniquement au montage
 	}, []);
 
+	useEffect(function redonnerLeFocusApresSuppressionDUnTag() {
+		if (indexTagAFocaliser === null) return;
+		const boutons = listeTagsRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? [];
+		const bouton = boutons[Math.min(indexTagAFocaliser, boutons.length - 1)];
+		const champ = conteneurRef.current?.querySelector<HTMLInputElement>('input:not([type="hidden"])');
+		(bouton ?? champ)?.focus();
+		setIndexTagAFocaliser(null);
+	}, [indexTagAFocaliser, valeursCochees]);
+
 	function modifierLaSaisie(nouvelleSaisie: string) {
 		setSaisie(nouvelleSaisie);
 		chargerSuggestions(nouvelleSaisie);
 	}
 
-	function basculer(valeur: string) {
-		setValeursCochees((precedentes) => precedentes.includes(valeur)
-			? precedentes.filter((precedente) => precedente !== valeur)
-			: [...precedentes, valeur]);
+	function toggle(valeur: string) {
+		const estCochee = valeursCochees.includes(valeur);
+		setValeursCochees(estCochee
+			? valeursCochees.filter((valeurCochee) => valeurCochee !== valeur)
+			: [...valeursCochees, valeur]);
+		setAnnonceAction(`${valeur} ${estCochee ? 'retiré' : 'ajouté'}`);
 	}
 
-	const suggestionsNonCochees = suggestions.filter((suggestion) => !valeursCochees.includes(suggestion));
+	function retirer(valeur: string, index: number) {
+		toggle(valeur);
+		setIndexTagAFocaliser(index);
+	}
+
+	function onBlur(event: FocusEvent<HTMLDivElement>) {
+		// NOTE : seul un focus déplacé vers un autre élément efface l‘annonce ; un tag supprimé n‘en fait pas partie
+		if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+			setAnnonceAction('');
+		}
+	}
 
 	return (
 		<Champ className="fr-select-group">
@@ -61,21 +88,37 @@ export function ChampSuggestionsMultiples({
 				{label}
 				{labelComplement && <Champ.Label.Complement>{labelComplement}</Champ.Label.Complement>}
 			</Champ.Label>
-			<Champ.Input
-				render={ComboboxMultiple}
-				optionsAriaLabel={optionsAriaLabel}
-				value={valeursCochees}
-				onChange={basculer}
-				inputValue={saisie}
-				onInputValueChange={modifierLaSaisie}
-				placeholder={valeursCochees.length > 0 ? valeursCochees.join(', ') : undefined}
-				aria-describedby={valeursCochees.length > 0 ? idValeursCochees : undefined}>
-				{[...valeursCochees, ...suggestionsNonCochees].map((valeur) => (
-					<ComboboxMultiple.Option key={valeur} value={valeur}>{valeur}</ComboboxMultiple.Option>
-				))}
-				{saisie && suggestionsNonCochees.length === 0 && <li role="status">{messagePasDeResultat}</li>}
-			</Champ.Input>
-			{valeursCochees.length > 0 && <p id={idValeursCochees} hidden>Valeurs sélectionnées : {valeursCochees.join(', ')}</p>}
+			<div ref={conteneurRef} onBlur={onBlur}>
+				<Champ.Input
+					render={ComboboxMultiple}
+					optionsAriaLabel={optionsAriaLabel}
+					value={valeursCochees}
+					onChange={toggle}
+					inputValue={saisie}
+					onInputValueChange={modifierLaSaisie}
+					nombreSuggestions={isChargement ? undefined : suggestions.length}
+					messagePasDeResultat={messagePasDeResultat}>
+					{suggestions.map((valeur) => (
+						<ComboboxMultiple.Option key={valeur} value={valeur}>{valeur}</ComboboxMultiple.Option>
+					))}
+				</Champ.Input>
+				{valeursCochees.length > 0 && (
+					<ul className="fr-tags-group fr-mt-1w" aria-label={`Choix sélectionnés pour ${label}`} ref={listeTagsRef}>
+						{valeursCochees.map((valeur, index) => (
+							<li key={valeur}>
+								<button
+									type="button"
+									className="fr-tag fr-tag--dismiss"
+									aria-label={`Supprimer ${valeur}`}
+									onClick={() => retirer(valeur, index)}>
+									{valeur}
+								</button>
+							</li>
+						))}
+					</ul>
+				)}
+				<div aria-live="polite" aria-atomic="true" className="fr-sr-only">{annonceAction}</div>
+			</div>
 			{valeursCochees.map((valeur) => (
 				<input key={valeur} type="hidden" name={name} value={valeur} />
 			))}
