@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.371.1](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.371.0...v3.371.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **a11y:** modification des multiselect avec recherche intégrée ([#3860](https://github.com/DGEFP-1j1S/1j1s-front/issues/3860)) ([d4f50e3](https://github.com/DGEFP-1j1S/1j1s-front/commit/d4f50e34a8ff99723aa25326ea5960d3f766f3ce))
+
 ## [3.371.0](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.370.1...v3.371.0) (2026-12-10)
 
 
