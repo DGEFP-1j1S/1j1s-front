@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.371.2](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.371.1...v3.371.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **onisep:** fallback sur l'API tabular ([#3865](https://github.com/DGEFP-1j1S/1j1s-front/issues/3865)) ([e9552d6](https://github.com/DGEFP-1j1S/1j1s-front/commit/e9552d659d22e5f7e2492bb03749acc955800a47))
+
 ## [3.371.1](https://github.com/DGEFP-1j1S/1j1s-front/compare/v3.371.0...v3.371.1) (2026-12-11)
 
 
