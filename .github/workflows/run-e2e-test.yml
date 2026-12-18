@@ -11,9 +11,9 @@ name: Run e2e test
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
   create:
     branches: [ "renovate/**" ]
 
