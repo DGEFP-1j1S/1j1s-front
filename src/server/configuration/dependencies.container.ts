@@ -108,11 +108,17 @@ import {
 	formationInitialeDependenciesContainer,
 } from '~/server/formations-initiales/configuration/dependencies.container';
 import {
+	getApiFallbackTabularOnisepPublicConfig,
+} from '~/server/formations-initiales/configuration/httpClient/apiFallbackTabularOnisepPublicHttpClient.config';
+import {
 	getApiOnisepAuthenticatedConfig,
 } from '~/server/formations-initiales/configuration/httpClient/apiOnisepAuthenticatedHttpClient.config';
 import {
 	getApiOnisepPublicConfig,
 } from '~/server/formations-initiales/configuration/httpClient/apiOnisepPublicHttpClient.config';
+import {
+	FallbackTabularOnisepFormationInitialeRepository,
+} from '~/server/formations-initiales/infra/fallbackTabularOnisep/fallbackTabularOnisepFormationInitiale.repository';
 import { MockFormationInitialeRepository } from "~/server/formations-initiales/infra/mockFormationInitiale.repository";
 import {
 	OnisepFormationInitialeRepository,
@@ -340,6 +346,10 @@ export function dependenciesContainer(): Dependencies {
 	const isProd = serverConfigurationService.getConfiguration().ENVIRONMENT === 'production';
 
 	function getOnisepFormationInitialeRepository() {
+		if (serverConfigurationService.getConfiguration().API_ONISEP_IS_FALLBACK_TABULAR_ACTIVE) {
+			const apiFallbackTabularOnisepHttpClient = new PublicHttpClientService(getApiFallbackTabularOnisepPublicConfig(serverConfigurationService));
+			return new FallbackTabularOnisepFormationInitialeRepository(apiFallbackTabularOnisepHttpClient, cacheService, defaultErrorManagementService, cmsService);
+		}
 		const apiOnisepHttpClient = isProd
 			? new AuthenticatedHttpClientService(getApiOnisepAuthenticatedConfig(serverConfigurationService), loggerService)
 			: new PublicHttpClientService(getApiOnisepPublicConfig(serverConfigurationService));
