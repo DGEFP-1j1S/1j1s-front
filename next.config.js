@@ -73,7 +73,12 @@ const moduleExports = {
 		charset: false,
 	},
 	reactStrictMode: true,
-	redirects: async () => ALL_MODE_REDIRECT,
+	// Maintenance du 31/12 12h au 04/01 8h : à annuler à la réouverture
+	redirects: async () => [{
+		source: '/:path((?!maintenance\\.html$).*)',
+		destination: '/maintenance.html',
+		permanent: false,
+	}],
 	rewrites: async () => ALL_MODE_REWRITE,
 	webpack(config, { isServer }) {
 		if (!isServer) {

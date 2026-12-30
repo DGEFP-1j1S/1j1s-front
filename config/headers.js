@@ -14,6 +14,7 @@ const contentSecurityPolicy = `
   frame-src 'self' *.apprentissage.beta.gouv.fr immersion-facile.beta.gouv.fr deposer-offre.www.1jeune1solution.gouv.fr *.youtube-nocookie.com https://*.adform.net mes-aides.francetravail.fr https://*.doubleclick.net https://www.googletagmanager.com;
   form-action 'self';
   base-uri 'none';
+  font-src 'self' data:;
 `;
 
 const SECURITY_MODE_HEADERS = [{
